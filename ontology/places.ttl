@@ -1,0 +1,171 @@
+@prefix i: <https://example.org/industrial/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+i:Corridor a owl:Class ;
+    rdfs:label "Corridor"@en ;
+    rdfs:comment "Corridor region."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:subClassOf i:Place .
+
+i:Warehouse a owl:Class ;
+    rdfs:label "Warehouse"@en ;
+    rdfs:comment "Warehouse region."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:subClassOf i:Place .
+
+i:Workshop a owl:Class ;
+    rdfs:label "Workshop"@en ;
+    rdfs:comment "Workshop region."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:subClassOf i:Place .
+
+i:adjacentTo a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "adjacent to"@en ;
+    rdfs:comment "Regions share a boundary but not their interiors."@en ;
+    rdfs:domain i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range i:Place ;
+    owl:equivalentProperty i:rccEC .
+
+i:spatialDisjoint a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "spatially disjoint"@en ;
+    rdfs:comment "Regions have no common points."@en ;
+    rdfs:domain i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range i:Place ;
+    owl:equivalentProperty i:rccDC .
+
+i:contains a owl:ObjectProperty ;
+    rdfs:label "contains"@en ;
+    rdfs:comment "Inverse of spatial partOf."@en ;
+    rdfs:domain i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range i:Place .
+
+i:partOf a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "part of"@en ;
+    rdfs:comment "Spatial containment, including indirect containment."@en ;
+    rdfs:domain i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range i:Place ;
+    owl:inverseOf i:contains .
+
+i:rccPO a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "rccPO"@en ;
+    rdfs:comment "Interiors intersect and neither region contains the other."@en ;
+    rdfs:domain i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range i:Place ;
+    rdfs:subPropertyOf i:spatialIntersects ;
+    owl:propertyChainAxiom ( i:rccPO i:rccEQ ),
+        ( i:rccEQ i:rccPO ) .
+
+i:rccEC a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "rccEC"@en ;
+    rdfs:comment "Regions touch at their boundaries while their interiors are disjoint."@en ;
+    rdfs:domain i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range i:Place ;
+    owl:propertyChainAxiom ( i:rccEQ i:rccEC ),
+        ( i:rccEC i:rccEQ ) .
+
+i:rccTPP a owl:ObjectProperty ;
+    rdfs:label "rccTPP"@en ;
+    rdfs:comment "Proper part meeting the outer boundary."@en ;
+    rdfs:domain i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range i:Place ;
+    rdfs:subPropertyOf i:partOf,
+        i:spatialIntersects ;
+    owl:inverseOf i:rccTPPI ;
+    owl:propertyChainAxiom ( i:rccTPP i:rccEQ ),
+        ( i:rccEQ i:rccTPP ) .
+
+i:rccNTPP a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "rccNTPP"@en ;
+    rdfs:comment "Proper part strictly inside the outer boundary."@en ;
+    rdfs:domain i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range i:Place ;
+    rdfs:subPropertyOf i:partOf,
+        i:spatialIntersects ;
+    owl:inverseOf i:rccNTPPI ;
+    owl:propertyChainAxiom ( i:rccTPP i:rccNTPP ),
+        ( i:rccNTPP i:rccEQ ),
+        ( i:rccEQ i:rccNTPP ),
+        ( i:rccNTPP i:rccTPP ) .
+
+i:rccTPPI a owl:ObjectProperty ;
+    rdfs:label "rccTPPI"@en ;
+    rdfs:comment "Contains a proper part meeting its boundary."@en ;
+    rdfs:domain i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range i:Place ;
+    rdfs:subPropertyOf i:spatialIntersects ;
+    owl:propertyChainAxiom ( i:rccEQ i:rccTPPI ),
+        ( i:rccTPPI i:rccEQ ) .
+
+i:rccDC a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "rccDC"@en ;
+    rdfs:comment "Disconnected regions, with no common point."@en ;
+    rdfs:domain i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range i:Place ;
+    owl:propertyChainAxiom ( i:rccEQ i:rccDC ),
+        ( i:rccDC i:rccEQ ),
+        ( i:rccDC i:rccNTPPI ),
+        ( i:rccDC i:rccTPPI ),
+        ( i:rccTPP i:rccDC ),
+        ( i:rccNTPP i:rccDC ),
+        ( i:rccNTPP i:rccEC ),
+        ( i:rccEC i:rccNTPPI ) .
+
+i:rccNTPPI a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "rccNTPPI"@en ;
+    rdfs:comment "Contains a proper part strictly in its interior."@en ;
+    rdfs:domain i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range i:Place ;
+    rdfs:subPropertyOf i:spatialIntersects ;
+    owl:propertyChainAxiom ( i:rccEQ i:rccNTPPI ),
+        ( i:rccNTPPI i:rccEQ ),
+        ( i:rccNTPPI i:rccTPPI ),
+        ( i:rccTPPI i:rccNTPPI ) .
+
+i:spatialIntersects a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "spatially intersects"@en ;
+    rdfs:comment "Regions have overlapping interiors; this groups several RCC8 base relations."@en ;
+    rdfs:domain i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range i:Place ;
+    owl:propertyChainAxiom ( i:contains i:spatialIntersects ) .
+
+i:rccEQ a owl:ObjectProperty,
+        owl:SymmetricProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "rccEQ"@en ;
+    rdfs:comment "Regions with identical spatial extent."@en ;
+    rdfs:domain i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range i:Place ;
+    rdfs:subPropertyOf i:spatialIntersects .
+
+<https://example.org/industrial/ontology/places> a owl:Ontology ;
+    rdfs:label "Places"@en ;
+    owl:versionInfo "1.0.0" .
+
+i:Place a owl:Class ;
+    rdfs:label "Place"@en ;
+    rdfs:comment "Spatial region at the granularity chosen for the facility."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> .

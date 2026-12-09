@@ -1,0 +1,62 @@
+{
+  "01-available-tools": [
+    {
+      "tool": "https://example.org/industrial/example/spanner",
+      "place": "https://example.org/industrial/example/rackBay"
+    }
+  ],
+  "02-visited-places": [
+    {
+      "index": "1",
+      "place": "https://example.org/industrial/example/rack"
+    },
+    {
+      "index": "2",
+      "place": "https://example.org/industrial/example/crossing"
+    },
+    {
+      "index": "3",
+      "place": "https://example.org/industrial/example/workshop"
+    }
+  ],
+  "03-conflict-evidence": [
+    {
+      "a": "https://example.org/industrial/example/routeA",
+      "b": "https://example.org/industrial/example/routeB",
+      "legA": "https://example.org/industrial/example/legA",
+      "legB": "https://example.org/industrial/example/legB",
+      "placeA": "https://example.org/industrial/example/crossing",
+      "placeB": "https://example.org/industrial/example/crossing",
+      "timeA": "https://example.org/industrial/example/aTime",
+      "timeB": "https://example.org/industrial/example/bTime"
+    }
+  ],
+  "04-robot-location": [
+    {
+      "place": "https://example.org/industrial/example/crossing"
+    }
+  ],
+  "05-events-before-move": [
+    {
+      "event": "https://example.org/industrial/example/preflight"
+    }
+  ],
+  "06-machine-functions": [
+    {
+      "machine": "https://ci.mines-stetienne.fr/kg/itmfactory/bosch-apas#this"
+    },
+    {
+      "machine": "https://example.org/industrial/example/robot1"
+    },
+    {
+      "machine": "https://example.org/industrial/example/robot2"
+    }
+  ],
+  "07-colocated-robots": [
+    {
+      "robotA": "https://example.org/industrial/example/robot1",
+      "robotB": "https://example.org/industrial/example/robot2",
+      "place": "https://example.org/industrial/example/crossing"
+    }
+  ]
+}

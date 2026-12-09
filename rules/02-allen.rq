@@ -1,0 +1,16 @@
+PREFIX i: <https://example.org/industrial/>
+CONSTRUCT { ?a ?relation ?b }
+WHERE {
+  ?a a i:Interval ; i:begin ?ab ; i:end ?ae .
+  ?b a i:Interval ; i:begin ?bb ; i:end ?be .
+  VALUES ?relation { i:before i:meets i:overlaps i:during i:starts i:finishes i:equalTime }
+  FILTER (
+    (?relation = i:before && ?ae < ?bb) ||
+    (?relation = i:meets && ?ae = ?bb) ||
+    (?relation = i:overlaps && ?ab < ?bb && ?bb < ?ae && ?ae < ?be) ||
+    (?relation = i:during && ?bb < ?ab && ?ae < ?be) ||
+    (?relation = i:starts && ?ab = ?bb && ?ae < ?be) ||
+    (?relation = i:finishes && ?bb < ?ab && ?ae = ?be) ||
+    (?relation = i:equalTime && ?ab = ?bb && ?ae = ?be)
+  )
+}

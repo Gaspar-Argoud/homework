@@ -1,0 +1,65 @@
+first	second	allowed
+dc	dc	dc ec equalRegion ntpp ntppi po tpp tppi
+dc	ec	dc ec ntpp po tpp
+dc	equalRegion	dc
+dc	ntpp	dc ec ntpp po tpp
+dc	ntppi	dc
+dc	po	dc ec ntpp po tpp
+dc	tpp	dc ec ntpp po tpp
+dc	tppi	dc
+ec	dc	dc ec ntppi po tppi
+ec	ec	dc ec equalRegion po tpp tppi
+ec	equalRegion	ec
+ec	ntpp	ntpp po tpp
+ec	ntppi	dc
+ec	po	dc ec ntpp po tpp
+ec	tpp	ec ntpp po tpp
+ec	tppi	dc ec
+equalRegion	dc	dc
+equalRegion	ec	ec
+equalRegion	equalRegion	equalRegion
+equalRegion	ntpp	ntpp
+equalRegion	ntppi	ntppi
+equalRegion	po	po
+equalRegion	tpp	tpp
+equalRegion	tppi	tppi
+ntpp	dc	dc
+ntpp	ec	dc
+ntpp	equalRegion	ntpp
+ntpp	ntpp	ntpp
+ntpp	ntppi	dc ec equalRegion ntpp ntppi po tpp tppi
+ntpp	po	dc ec ntpp po tpp
+ntpp	tpp	ntpp
+ntpp	tppi	dc ec ntpp po tpp
+ntppi	dc	dc ec ntppi po tppi
+ntppi	ec	ntppi po tppi
+ntppi	equalRegion	ntppi
+ntppi	ntpp	equalRegion ntpp ntppi po tpp tppi
+ntppi	ntppi	ntppi
+ntppi	po	ntppi po tppi
+ntppi	tpp	ntppi po tppi
+ntppi	tppi	ntppi
+po	dc	dc ec ntppi po tppi
+po	ec	dc ec ntppi po tppi
+po	equalRegion	po
+po	ntpp	ntpp po tpp
+po	ntppi	dc ec ntppi po tppi
+po	po	dc ec equalRegion ntpp ntppi po tpp tppi
+po	tpp	ntpp po tpp
+po	tppi	dc ec ntppi po tppi
+tpp	dc	dc
+tpp	ec	dc ec
+tpp	equalRegion	tpp
+tpp	ntpp	ntpp
+tpp	ntppi	dc ec ntppi po tppi
+tpp	po	dc ec ntpp po tpp
+tpp	tpp	ntpp tpp
+tpp	tppi	dc ec equalRegion po tpp tppi
+tppi	dc	dc ec ntppi po tppi
+tppi	ec	ec ntppi po tppi
+tppi	equalRegion	tppi
+tppi	ntpp	ntpp po tpp
+tppi	ntppi	ntppi
+tppi	po	ntppi po tppi
+tppi	tpp	equalRegion po tpp tppi
+tppi	tppi	ntppi tppi

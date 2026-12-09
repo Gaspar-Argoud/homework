@@ -1,0 +1,170 @@
+first	second	allowed
+after	after	after
+after	before	after before contains during equalTime finishedBy finishes meets metBy overlappedBy overlaps startedBy starts
+after	contains	after
+after	during	after during finishes metBy overlappedBy
+after	equalTime	after
+after	finishedBy	after
+after	finishes	after
+after	meets	after during finishes metBy overlappedBy
+after	metBy	after
+after	overlappedBy	after
+after	overlaps	after during finishes metBy overlappedBy
+after	startedBy	after
+after	starts	after during finishes metBy overlappedBy
+before	after	after before contains during equalTime finishedBy finishes meets metBy overlappedBy overlaps startedBy starts
+before	before	before
+before	contains	before
+before	during	before during meets overlaps starts
+before	equalTime	before
+before	finishedBy	before
+before	finishes	before during meets overlaps starts
+before	meets	before
+before	metBy	before during meets overlaps starts
+before	overlappedBy	before during meets overlaps starts
+before	overlaps	before
+before	startedBy	before
+before	starts	before
+contains	after	after contains metBy overlappedBy startedBy
+contains	before	before contains finishedBy meets overlaps
+contains	contains	contains
+contains	during	contains during equalTime finishedBy finishes overlappedBy overlaps startedBy starts
+contains	equalTime	contains
+contains	finishedBy	contains
+contains	finishes	contains overlappedBy startedBy
+contains	meets	contains finishedBy overlaps
+contains	metBy	contains overlappedBy startedBy
+contains	overlappedBy	contains overlappedBy startedBy
+contains	overlaps	contains finishedBy overlaps
+contains	startedBy	contains
+contains	starts	contains finishedBy overlaps
+during	after	after
+during	before	before
+during	contains	after before contains during equalTime finishedBy finishes meets metBy overlappedBy overlaps startedBy starts
+during	during	during
+during	equalTime	during
+during	finishedBy	before during meets overlaps starts
+during	finishes	during
+during	meets	before
+during	metBy	after
+during	overlappedBy	after during finishes metBy overlappedBy
+during	overlaps	before during meets overlaps starts
+during	startedBy	after during finishes metBy overlappedBy
+during	starts	during
+equalTime	after	after
+equalTime	before	before
+equalTime	contains	contains
+equalTime	during	during
+equalTime	equalTime	equalTime
+equalTime	finishedBy	finishedBy
+equalTime	finishes	finishes
+equalTime	meets	meets
+equalTime	metBy	metBy
+equalTime	overlappedBy	overlappedBy
+equalTime	overlaps	overlaps
+equalTime	startedBy	startedBy
+equalTime	starts	starts
+finishedBy	after	after contains metBy overlappedBy startedBy
+finishedBy	before	before
+finishedBy	contains	contains
+finishedBy	during	during overlaps starts
+finishedBy	equalTime	finishedBy
+finishedBy	finishedBy	finishedBy
+finishedBy	finishes	equalTime finishedBy finishes
+finishedBy	meets	meets
+finishedBy	metBy	contains overlappedBy startedBy
+finishedBy	overlappedBy	contains overlappedBy startedBy
+finishedBy	overlaps	overlaps
+finishedBy	startedBy	contains
+finishedBy	starts	overlaps
+finishes	after	after
+finishes	before	before
+finishes	contains	after contains metBy overlappedBy startedBy
+finishes	during	during
+finishes	equalTime	finishes
+finishes	finishedBy	equalTime finishedBy finishes
+finishes	finishes	finishes
+finishes	meets	meets
+finishes	metBy	after
+finishes	overlappedBy	after metBy overlappedBy
+finishes	overlaps	during overlaps starts
+finishes	startedBy	after metBy overlappedBy
+finishes	starts	during
+meets	after	after contains metBy overlappedBy startedBy
+meets	before	before
+meets	contains	before
+meets	during	during overlaps starts
+meets	equalTime	meets
+meets	finishedBy	before
+meets	finishes	during overlaps starts
+meets	meets	before
+meets	metBy	equalTime finishedBy finishes
+meets	overlappedBy	during overlaps starts
+meets	overlaps	before
+meets	startedBy	meets
+meets	starts	meets
+metBy	after	after
+metBy	before	before contains finishedBy meets overlaps
+metBy	contains	after
+metBy	during	during finishes overlappedBy
+metBy	equalTime	metBy
+metBy	finishedBy	metBy
+metBy	finishes	metBy
+metBy	meets	equalTime startedBy starts
+metBy	metBy	after
+metBy	overlappedBy	after
+metBy	overlaps	during finishes overlappedBy
+metBy	startedBy	after
+metBy	starts	during finishes overlappedBy
+overlappedBy	after	after
+overlappedBy	before	before contains finishedBy meets overlaps
+overlappedBy	contains	after contains metBy overlappedBy startedBy
+overlappedBy	during	during finishes overlappedBy
+overlappedBy	equalTime	overlappedBy
+overlappedBy	finishedBy	contains overlappedBy startedBy
+overlappedBy	finishes	overlappedBy
+overlappedBy	meets	contains finishedBy overlaps
+overlappedBy	metBy	after
+overlappedBy	overlappedBy	after metBy overlappedBy
+overlappedBy	overlaps	contains during equalTime finishedBy finishes overlappedBy overlaps startedBy starts
+overlappedBy	startedBy	after metBy overlappedBy
+overlappedBy	starts	during finishes overlappedBy
+overlaps	after	after contains metBy overlappedBy startedBy
+overlaps	before	before
+overlaps	contains	before contains finishedBy meets overlaps
+overlaps	during	during overlaps starts
+overlaps	equalTime	overlaps
+overlaps	finishedBy	before meets overlaps
+overlaps	finishes	during overlaps starts
+overlaps	meets	before
+overlaps	metBy	contains overlappedBy startedBy
+overlaps	overlappedBy	contains during equalTime finishedBy finishes overlappedBy overlaps startedBy starts
+overlaps	overlaps	before meets overlaps
+overlaps	startedBy	contains finishedBy overlaps
+overlaps	starts	overlaps
+startedBy	after	after
+startedBy	before	before contains finishedBy meets overlaps
+startedBy	contains	contains
+startedBy	during	during finishes overlappedBy
+startedBy	equalTime	startedBy
+startedBy	finishedBy	contains
+startedBy	finishes	overlappedBy
+startedBy	meets	contains finishedBy overlaps
+startedBy	metBy	metBy
+startedBy	overlappedBy	overlappedBy
+startedBy	overlaps	contains finishedBy overlaps
+startedBy	startedBy	startedBy
+startedBy	starts	equalTime startedBy starts
+starts	after	after
+starts	before	before
+starts	contains	before contains finishedBy meets overlaps
+starts	during	during
+starts	equalTime	starts
+starts	finishedBy	before meets overlaps
+starts	finishes	during
+starts	meets	before
+starts	metBy	metBy
+starts	overlappedBy	during finishes overlappedBy
+starts	overlaps	before meets overlaps
+starts	startedBy	equalTime startedBy starts
+starts	starts	starts

@@ -1,0 +1,260 @@
+@prefix i: <https://example.org/industrial/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+i:begin a owl:DatatypeProperty ;
+    rdfs:label "begin"@en ;
+    rdfs:comment "Known inclusive start; optional for partially described intervals."@en ;
+    rdfs:domain i:Interval ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range xsd:dateTime .
+
+i:end a owl:DatatypeProperty ;
+    rdfs:label "end"@en ;
+    rdfs:comment "Known exclusive end; optional for partially described intervals."@en ;
+    rdfs:domain i:Interval ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range xsd:dateTime .
+
+i:timeValue a owl:DatatypeProperty ;
+    rdfs:label "time value"@en ;
+    rdfs:comment "Timestamp of a punctual entity."@en ;
+    rdfs:domain i:Instant ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range xsd:dateTime .
+
+i:Instant a owl:Class ;
+    rdfs:label "Instant"@en ;
+    rdfs:comment "Punctual temporal entity."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:subClassOf i:TemporalEntity ;
+    owl:disjointWith i:Interval .
+
+i:TemporalEntity a owl:Class ;
+    rdfs:label "Temporal entity"@en ;
+    rdfs:comment "Instant or interval used to date an observation or event."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> .
+
+i:overlaps a owl:ObjectProperty ;
+    rdfs:label "overlaps"@en ;
+    rdfs:comment "Allen overlap: a.begin < b.begin < a.end < b.end."@en ;
+    rdfs:domain i:Interval ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range i:Interval ;
+    rdfs:subPropertyOf i:timeIntersects ;
+    owl:inverseOf i:overlappedBy ;
+    owl:propertyChainAxiom ( i:equalTime i:overlaps ),
+        ( i:finishedBy i:overlaps ),
+        ( i:finishedBy i:starts ),
+        ( i:overlaps i:equalTime ),
+        ( i:overlaps i:starts ) .
+
+i:overlappedBy a owl:ObjectProperty ;
+    rdfs:label "overlappedBy"@en ;
+    rdfs:comment "Overlaps the end of the other."@en ;
+    rdfs:domain i:Interval ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range i:Interval ;
+    rdfs:subPropertyOf i:timeIntersects ;
+    owl:propertyChainAxiom ( i:startedBy i:finishes ),
+        ( i:overlappedBy i:equalTime ),
+        ( i:overlappedBy i:finishes ),
+        ( i:equalTime i:overlappedBy ),
+        ( i:startedBy i:overlappedBy ) .
+
+i:timeIntersects a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "temporally intersects"@en ;
+    rdfs:comment "Non-empty overlap of half-open intervals; touching endpoints alone do not overlap."@en ;
+    rdfs:domain i:Interval ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range i:Interval .
+
+i:during a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "during"@en ;
+    rdfs:comment "Strict interval inclusion: b.begin < a.begin and a.end < b.end."@en ;
+    rdfs:domain i:Interval ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range i:Interval ;
+    rdfs:subPropertyOf i:timeIntersects ;
+    owl:inverseOf i:containsInterval ;
+    owl:propertyChainAxiom ( i:finishes i:during ),
+        ( i:starts i:finishes ),
+        ( i:starts i:during ),
+        ( i:finishes i:starts ),
+        ( i:equalTime i:during ),
+        ( i:during i:finishes ),
+        ( i:during i:starts ),
+        ( i:during i:equalTime ) .
+
+i:containsInterval a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "containsInterval"@en ;
+    rdfs:comment "Strictly contains the other interval."@en ;
+    rdfs:domain i:Interval ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range i:Interval ;
+    rdfs:subPropertyOf i:timeIntersects ;
+    owl:propertyChainAxiom ( i:finishedBy i:containsInterval ),
+        ( i:containsInterval i:equalTime ),
+        ( i:equalTime i:containsInterval ),
+        ( i:startedBy i:finishedBy ),
+        ( i:containsInterval i:finishedBy ),
+        ( i:finishedBy i:startedBy ),
+        ( i:startedBy i:containsInterval ),
+        ( i:containsInterval i:startedBy ) .
+
+i:before a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "before"@en ;
+    rdfs:comment "Strict precedence: one interval ends before the other starts."@en ;
+    rdfs:domain i:Interval ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range i:Interval ;
+    owl:inverseOf i:after ;
+    owl:propertyChainAxiom ( i:equalTime i:before ),
+        ( i:starts i:meets ),
+        ( i:meets i:meets ),
+        ( i:meets i:overlaps ),
+        ( i:before i:finishedBy ),
+        ( i:finishes i:before ),
+        ( i:before i:startedBy ),
+        ( i:meets i:before ),
+        ( i:before i:overlaps ),
+        ( i:meets i:finishedBy ),
+        ( i:overlaps i:before ),
+        ( i:during i:before ),
+        ( i:before i:starts ),
+        ( i:overlaps i:meets ),
+        ( i:starts i:before ),
+        ( i:during i:meets ),
+        ( i:before i:meets ),
+        ( i:before i:containsInterval ),
+        ( i:meets i:containsInterval ),
+        ( i:before i:equalTime ),
+        ( i:finishedBy i:before ) .
+
+i:finishes a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "finishes"@en ;
+    rdfs:comment "Later start and same end."@en ;
+    rdfs:domain i:Interval ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range i:Interval ;
+    rdfs:subPropertyOf i:timeIntersects ;
+    owl:inverseOf i:finishedBy ;
+    owl:propertyChainAxiom ( i:finishes i:equalTime ),
+        ( i:equalTime i:finishes ) .
+
+i:starts a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "starts"@en ;
+    rdfs:comment "Same start and earlier end."@en ;
+    rdfs:domain i:Interval ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range i:Interval ;
+    rdfs:subPropertyOf i:timeIntersects ;
+    owl:inverseOf i:startedBy ;
+    owl:propertyChainAxiom ( i:starts i:equalTime ),
+        ( i:equalTime i:starts ) .
+
+i:after a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "after"@en ;
+    rdfs:comment "Starts after the other ends."@en ;
+    rdfs:domain i:Interval ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range i:Interval ;
+    owl:propertyChainAxiom ( i:overlappedBy i:metBy ),
+        ( i:after i:finishedBy ),
+        ( i:metBy i:startedBy ),
+        ( i:metBy i:metBy ),
+        ( i:after i:equalTime ),
+        ( i:overlappedBy i:after ),
+        ( i:during i:after ),
+        ( i:during i:metBy ),
+        ( i:after i:metBy ),
+        ( i:after i:containsInterval ),
+        ( i:metBy i:after ),
+        ( i:after i:overlappedBy ),
+        ( i:finishes i:after ),
+        ( i:after i:finishes ),
+        ( i:equalTime i:after ),
+        ( i:startedBy i:after ),
+        ( i:metBy i:overlappedBy ),
+        ( i:finishes i:metBy ),
+        ( i:starts i:after ),
+        ( i:metBy i:containsInterval ),
+        ( i:after i:startedBy ) .
+
+i:finishedBy a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "finishedBy"@en ;
+    rdfs:comment "Earlier start and same end."@en ;
+    rdfs:domain i:Interval ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range i:Interval ;
+    rdfs:subPropertyOf i:timeIntersects ;
+    owl:propertyChainAxiom ( i:equalTime i:finishedBy ),
+        ( i:finishedBy i:equalTime ) .
+
+i:startedBy a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "startedBy"@en ;
+    rdfs:comment "Same start and later end."@en ;
+    rdfs:domain i:Interval ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range i:Interval ;
+    rdfs:subPropertyOf i:timeIntersects ;
+    owl:propertyChainAxiom ( i:equalTime i:startedBy ),
+        ( i:startedBy i:equalTime ) .
+
+i:meets a owl:ObjectProperty ;
+    rdfs:label "meets"@en ;
+    rdfs:comment "One interval ends exactly when the other begins."@en ;
+    rdfs:domain i:Interval ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range i:Interval ;
+    owl:inverseOf i:metBy ;
+    owl:propertyChainAxiom ( i:meets i:starts ),
+        ( i:meets i:equalTime ),
+        ( i:equalTime i:meets ),
+        ( i:finishes i:meets ),
+        ( i:meets i:startedBy ),
+        ( i:finishedBy i:meets ) .
+
+i:metBy a owl:ObjectProperty ;
+    rdfs:label "metBy"@en ;
+    rdfs:comment "Starts when the other ends."@en ;
+    rdfs:domain i:Interval ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range i:Interval ;
+    owl:propertyChainAxiom ( i:equalTime i:metBy ),
+        ( i:startedBy i:metBy ),
+        ( i:metBy i:finishes ),
+        ( i:starts i:metBy ),
+        ( i:metBy i:finishedBy ),
+        ( i:metBy i:equalTime ) .
+
+<https://example.org/industrial/ontology/time> a owl:Ontology ;
+    rdfs:label "Time"@en ;
+    owl:versionInfo "1.0.0" .
+
+i:equalTime a owl:ObjectProperty,
+        owl:SymmetricProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "equalTime"@en ;
+    rdfs:comment "Same endpoints, without identifying the RDF resources."@en ;
+    rdfs:domain i:Interval ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range i:Interval ;
+    rdfs:subPropertyOf i:timeIntersects .
+
+i:Interval a owl:Class ;
+    rdfs:label "Interval"@en ;
+    rdfs:comment "Non-empty time extent; numeric comparison uses half-open intervals [begin,end). Missing bounds remain unknown."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:subClassOf i:TemporalEntity .

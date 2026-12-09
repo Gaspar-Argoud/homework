@@ -1,0 +1,21 @@
+PREFIX i: <https://example.org/industrial/>
+CONSTRUCT {
+  ?move i:startsAt ?origin ; i:endsAt ?destination .
+  ?routeA i:crosses ?routeB .
+}
+WHERE {
+  {
+    ?move a i:Movement ; i:hasVisit ?first, ?last .
+    ?first i:visitIndex ?firstIndex ; i:atPlace ?origin .
+    ?last i:visitIndex ?lastIndex ; i:atPlace ?destination .
+    FILTER NOT EXISTS { ?move i:hasVisit/i:visitIndex ?lower . FILTER (?lower < ?firstIndex) }
+    FILTER NOT EXISTS { ?move i:hasVisit/i:visitIndex ?higher . FILTER (?higher > ?lastIndex) }
+  }
+  UNION
+  {
+    ?routeA i:hasLeg/i:traverses ?placeA .
+    ?routeB i:hasLeg/i:traverses ?placeB .
+    FILTER (?routeA != ?routeB)
+    FILTER (?placeA = ?placeB || EXISTS { ?placeA i:spatialIntersects ?placeB })
+  }
+}

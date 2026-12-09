@@ -1,0 +1,129 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix i: <https://example.org/industrial/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix s: <https://example.org/industrial/shapes/> .
+
+s:Action a sh:NodeShape ; sh:targetClass i:Action ;
+  sh:property [ sh:path i:hasActor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class i:Agent ] ;
+  sh:property [ sh:path i:succeeded ; sh:maxCount 1 ; sh:datatype xsd:boolean ] .
+s:Interval a sh:NodeShape ; sh:targetClass i:Interval ;
+  sh:property [ sh:path i:begin ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+  sh:property [ sh:path i:end ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+  sh:sparql [ sh:message "Known interval bounds must satisfy begin < end." ;
+    sh:select """PREFIX i: <https://example.org/industrial/>
+      SELECT $this WHERE { $this i:begin ?b ; i:end ?e . FILTER (?b >= ?e) }""" ] .
+s:Place a sh:NodeShape ; sh:targetClass i:Place ;
+  sh:sparql [ sh:message "Spatial containment must not form a cycle." ;
+    sh:select """PREFIX i: <https://example.org/industrial/>
+      SELECT $this WHERE { $this i:partOf+ $this }""" ] .
+s:Visit a sh:NodeShape ; sh:targetClass i:Visit ;
+  sh:property [ sh:path i:atPlace ; sh:minCount 1 ; sh:maxCount 1 ; sh:class i:Place ] ;
+  sh:property [ sh:path i:occursDuring ; sh:minCount 1 ; sh:maxCount 1 ; sh:class i:Interval ] ;
+  sh:property [ sh:path i:visitIndex ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:positiveInteger ] .
+s:Movement a sh:NodeShape ; sh:targetClass i:Movement ;
+  sh:sparql [ sh:message "Visit indices must be unique within a movement." ;
+    sh:select """PREFIX i: <https://example.org/industrial/>
+      SELECT $this WHERE { $this i:hasVisit ?a, ?b .
+        ?a i:visitIndex ?n . ?b i:visitIndex ?n . FILTER (?a != ?b) }""" ] .
+s:Placement a sh:NodeShape ; sh:targetClass i:ToolPlacement ;
+  sh:property [ sh:path i:placedTool ; sh:minCount 1 ; sh:maxCount 1 ; sh:class i:Tool ] ;
+  sh:property [ sh:path i:atPlace ; sh:minCount 1 ; sh:maxCount 1 ; sh:class i:Place ] ;
+  sh:property [ sh:path i:occursDuring ; sh:minCount 1 ; sh:maxCount 1 ; sh:class i:Interval ] ;
+  sh:property [ sh:path i:available ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] .
+s:Itinerary a sh:NodeShape ; sh:targetClass i:Itinerary ;
+  sh:property [ sh:path i:assignedTo ; sh:minCount 1 ; sh:maxCount 1 ; sh:class i:Agent ] ;
+  sh:property [ sh:path i:hasLeg ; sh:minCount 1 ; sh:class i:Leg ] ;
+  sh:sparql [ sh:message "Leg indices must be unique within an itinerary." ;
+    sh:select """PREFIX i: <https://example.org/industrial/>
+      SELECT $this WHERE { $this i:hasLeg ?a, ?b .
+        ?a i:legIndex ?n . ?b i:legIndex ?n . FILTER (?a != ?b) }""" ] .
+s:Leg a sh:NodeShape ; sh:targetClass i:Leg ;
+  sh:property [ sh:path i:traverses ; sh:minCount 1 ; sh:maxCount 1 ; sh:class i:Place ] ;
+  sh:property [ sh:path i:legInterval ; sh:minCount 1 ; sh:maxCount 1 ; sh:class i:Interval ] ;
+  sh:property [ sh:path i:legIndex ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:positiveInteger ] .
+
+# Success in the handling trace requires positive evidence of co-location.
+s:Pick a sh:NodeShape ; sh:targetClass i:Pick ;
+  sh:sparql [ sh:message "A successful pick needs a robot visit and evidence of an available payload at the pickup place." ;
+    sh:select """PREFIX i: <https://example.org/industrial/>
+      SELECT $this WHERE {
+        $this i:succeeded true .
+        FILTER NOT EXISTS {
+          $this i:hasActor ?robot ; i:payload ?cargo ; i:atPlace ?place ; i:occursAt/i:timeValue ?t .
+          ?move i:hasActor ?robot ; i:hasVisit ?visit .
+          ?visit i:atPlace ?place ; i:occursDuring ?interval .
+          ?interval i:begin ?begin ; i:end ?end .
+          FILTER (?begin <= ?t && ?t < ?end)
+          {
+            ?observation a i:PayloadPlacement ; i:payload ?cargo ; i:atPlace ?place ;
+              i:occursAt/i:timeValue ?observed .
+          } UNION {
+            ?observation a i:Release ; i:succeeded true ; i:payload ?cargo ; i:atPlace ?place ;
+              i:occursAt/i:timeValue ?observed .
+          }
+          FILTER (?observed <= ?t)
+          FILTER NOT EXISTS {
+            ?later i:payload ?cargo ; i:occursAt/i:timeValue ?laterTime .
+            { ?later a i:PayloadPlacement } UNION { ?later a i:Release ; i:succeeded true }
+            FILTER (?observed < ?laterTime && ?laterTime <= ?t)
+          }
+        }
+      }""" ] ;
+  sh:sparql [ sh:message "The same payload cannot be picked while it is held or by two actions at the same instant." ;
+    sh:select """PREFIX i: <https://example.org/industrial/>
+      SELECT $this WHERE {
+        $this i:succeeded true ; i:payload ?cargo ; i:occursAt/i:timeValue ?t .
+        ?other a i:Pick ; i:succeeded true ; i:payload ?cargo ; i:occursAt/i:timeValue ?prior .
+        FILTER (?other != $this && ?prior <= ?t)
+        FILTER (?prior = ?t || NOT EXISTS {
+          ?release a i:Release ; i:releasesPick ?other ; i:succeeded true ; i:occursAt/i:timeValue ?released .
+          FILTER (?prior < ?released && ?released <= ?t)
+        })
+      }""" ] .
+
+s:Release a sh:NodeShape ; sh:targetClass i:Release ;
+  sh:sparql [ sh:message "A successful release must close one earlier successful pick of the same payload by the same robot." ;
+    sh:select """PREFIX i: <https://example.org/industrial/>
+      SELECT $this WHERE {
+        $this i:succeeded true .
+        FILTER NOT EXISTS {
+          $this i:hasActor ?robot ; i:payload ?cargo ; i:atPlace ?place ; i:releasesPick ?pick ; i:occursAt/i:timeValue ?t .
+          ?pick a i:Pick ; i:succeeded true ; i:hasActor ?robot ; i:payload ?cargo ; i:occursAt/i:timeValue ?p .
+          FILTER (?p < ?t)
+          FILTER NOT EXISTS { $this i:releasesPick ?another . FILTER (?another != ?pick) }
+          FILTER NOT EXISTS {
+            ?other a i:Release ; i:succeeded true ; i:releasesPick ?pick . FILTER (?other != $this)
+          }
+        }
+      }""" ] .
+
+
+s:Release sh:sparql [
+  sh:message "The release place must agree with the last completed move or with the pickup place if there was no move." ;
+  sh:select """PREFIX i: <https://example.org/industrial/>
+    SELECT $this WHERE {
+      {
+        $this i:succeeded true ; i:hasActor ?robot ; i:atPlace ?place ;
+              i:releasesPick/i:occursAt/i:timeValue ?picked ; i:occursAt/i:timeValue ?released .
+        ?move a i:Movement ; i:hasActor ?robot ; i:occursDuring ?time ; i:hasVisit ?visit .
+        ?time i:begin ?begin ; i:end ?end .
+        ?visit i:atPlace ?destination ; i:visitIndex ?index .
+        FILTER (?picked <= ?begin && ?end <= ?released && ?place != ?destination)
+        FILTER NOT EXISTS { ?move i:hasVisit/i:visitIndex ?higher . FILTER (?index < ?higher) }
+        FILTER NOT EXISTS {
+          ?later a i:Movement ; i:hasActor ?robot ; i:occursDuring ?laterTime .
+          ?laterTime i:begin ?laterBegin ; i:end ?laterEnd .
+          FILTER (?picked <= ?laterBegin && ?end < ?laterEnd && ?laterEnd <= ?released)
+        }
+      } UNION {
+        $this i:succeeded true ; i:hasActor ?robot ; i:atPlace ?place ;
+              i:releasesPick ?pick ; i:occursAt/i:timeValue ?released .
+        ?pick i:atPlace ?origin ; i:occursAt/i:timeValue ?picked .
+        FILTER (?place != ?origin)
+        FILTER NOT EXISTS {
+          ?move a i:Movement ; i:hasActor ?robot ; i:occursDuring ?time .
+          ?time i:begin ?begin ; i:end ?end .
+          FILTER (?picked <= ?begin && ?end <= ?released)
+        }
+      }
+    }""" ] .

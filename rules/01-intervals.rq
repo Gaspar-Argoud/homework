@@ -1,0 +1,7 @@
+PREFIX i: <https://example.org/industrial/>
+CONSTRUCT { ?a i:timeIntersects ?b }
+WHERE {
+  ?a a i:Interval ; i:begin ?ab ; i:end ?ae .
+  ?b a i:Interval ; i:begin ?bb ; i:end ?be .
+  FILTER (?ab < ?be && ?bb < ?ae)
+}

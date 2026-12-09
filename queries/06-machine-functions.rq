@@ -1,0 +1,7 @@
+PREFIX i: <https://example.org/industrial/>
+PREFIX ex: <https://example.org/industrial/example/>
+SELECT DISTINCT ?machine WHERE {
+  VALUES ?function { ex:carry }
+  ?machine a i:Machine ; i:offersFunction ?function .
+}
+ORDER BY ?machine

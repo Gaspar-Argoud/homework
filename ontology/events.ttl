@@ -1,0 +1,233 @@
+@prefix i: <https://example.org/industrial/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+i:PayloadPlacement a owl:Class ;
+    rdfs:label "Payload placement"@en ;
+    rdfs:comment "An observation of a payload at a place."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:subClassOf i:Event .
+
+i:available a owl:DatatypeProperty ;
+    rdfs:label "available"@en ;
+    rdfs:comment "Explicit observation, not inferred from the absence of a reservation."@en ;
+    rdfs:domain i:ToolPlacement ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range xsd:boolean .
+
+i:availableAfterReleaseAt a owl:ObjectProperty ;
+    rdfs:label "available after release at"@en ;
+    rdfs:comment "Place at which a completed release makes the payload available again."@en ;
+    rdfs:domain i:Release ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range i:Place .
+
+i:carries a owl:ObjectProperty ;
+    rdfs:label "carries"@en ;
+    rdfs:comment "Payload held during the observed movement."@en ;
+    rdfs:domain i:Movement ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range i:Payload .
+
+i:endsAt a owl:ObjectProperty ;
+    rdfs:label "ends at"@en ;
+    rdfs:comment "Location of the last observed visit of this movement."@en ;
+    rdfs:domain i:Movement ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range i:Place .
+
+i:establishesState a owl:ObjectProperty ;
+    rdfs:label "establishes state"@en ;
+    rdfs:comment "Effect justified by an explicitly successful action; scoped to that occurrence."@en ;
+    rdfs:domain i:Action ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range i:StateAssertion .
+
+i:expectsState a owl:ObjectProperty ;
+    rdfs:label "expects state"@en ;
+    rdfs:comment "Expected effect of an action, conditional on success."@en ;
+    rdfs:domain i:Action ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range i:StateAssertion ;
+    owl:propertyChainAxiom ( i:realizesFunction i:yields ) .
+
+i:hasVisit a owl:ObjectProperty ;
+    rdfs:label "has visit"@en ;
+    rdfs:comment "Actual visit belonging to a movement."@en ;
+    rdfs:domain i:Movement ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range i:Visit .
+
+i:leavesPayloadAt a owl:ObjectProperty ;
+    rdfs:label "leaves payload at"@en ;
+    rdfs:comment "Location of the payload just after a completed move or a valid release."@en ;
+    rdfs:domain i:Action ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range i:Place .
+
+i:occursAt a owl:ObjectProperty ;
+    rdfs:label "occurs at"@en ;
+    rdfs:comment "Instant of a punctual event."@en ;
+    rdfs:domain i:Event ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range i:Instant .
+
+i:occursDuring a owl:ObjectProperty ;
+    rdfs:label "occurs during"@en ;
+    rdfs:comment "Interval bounding an event."@en ;
+    rdfs:domain i:Event ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range i:Interval .
+
+i:ofEntity a owl:ObjectProperty ;
+    rdfs:label "of entity"@en ;
+    rdfs:comment "Device described by a state assertion."@en ;
+    rdfs:domain i:StateAssertion ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range i:Device .
+
+i:payload a owl:ObjectProperty ;
+    rdfs:label "payload"@en ;
+    rdfs:comment "Object involved in the occurrence."@en ;
+    rdfs:domain i:Event ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range i:Payload .
+
+i:releasesPick a owl:ObjectProperty ;
+    rdfs:label "releases pick"@en ;
+    rdfs:comment "Earlier pick of this payload by the actor of the release."@en ;
+    rdfs:domain i:Release ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range i:Pick .
+
+i:requiresState a owl:ObjectProperty ;
+    rdfs:label "requires state"@en ;
+    rdfs:comment "Required condition of an action, not proof that it holds."@en ;
+    rdfs:domain i:Action ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range i:StateAssertion ;
+    owl:propertyChainAxiom ( i:realizesFunction i:requires ) .
+
+i:startsAt a owl:ObjectProperty ;
+    rdfs:label "starts at"@en ;
+    rdfs:comment "Location of the first observed visit of this movement."@en ;
+    rdfs:domain i:Movement ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range i:Place .
+
+i:stateName a owl:DatatypeProperty ;
+    rdfs:label "state name"@en ;
+    rdfs:comment "State value, such as loaded or empty."@en ;
+    rdfs:domain i:StateAssertion ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range xsd:string .
+
+i:succeeded a owl:DatatypeProperty ;
+    rdfs:label "succeeded"@en ;
+    rdfs:comment "Explicit execution outcome; absence is not success."@en ;
+    rdfs:domain i:Action ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range xsd:boolean .
+
+i:visitIndex a owl:DatatypeProperty ;
+    rdfs:label "visit index"@en ;
+    rdfs:comment "One-based order of visits within one movement."@en ;
+    rdfs:domain i:Visit ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range xsd:positiveInteger .
+
+i:Pick a owl:Class ;
+    rdfs:label "Pick"@en ;
+    rdfs:comment "Successful or attempted collection of a payload."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:subClassOf i:Transfer .
+
+i:atPlace a owl:ObjectProperty ;
+    rdfs:label "at place"@en ;
+    rdfs:comment "Region in which this occurrence takes place."@en ;
+    rdfs:domain i:Event ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range i:Place .
+
+i:hasActor a owl:ObjectProperty ;
+    rdfs:label "has actor"@en ;
+    rdfs:comment "Actor responsible for an action."@en ;
+    rdfs:domain i:Action ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range i:Agent .
+
+i:placedTool a owl:ObjectProperty ;
+    rdfs:label "placed tool"@en ;
+    rdfs:comment "Tool concerned by an availability observation."@en ;
+    rdfs:domain i:ToolPlacement ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range i:Tool .
+
+i:Agent a owl:Class ;
+    rdfs:label "Agent"@en ;
+    rdfs:comment "Entity capable of acting; does not imply a human identity."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> .
+
+i:Release a owl:Class ;
+    rdfs:label "Release"@en ;
+    rdfs:comment "Successful or attempted deposit of a payload."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:subClassOf i:Transfer .
+
+i:ToolPlacement a owl:Class ;
+    rdfs:label "Tool placement"@en ;
+    rdfs:comment "Time-scoped tool location and explicitly reported availability."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass i:Tool ;
+            owl:onProperty i:placedTool ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        i:Event .
+
+i:Transfer a owl:Class ;
+    rdfs:label "Transfer"@en ;
+    rdfs:comment "Loading or unloading action."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:subClassOf i:Action .
+
+i:Visit a owl:Class ;
+    rdfs:label "Visit"@en ;
+    rdfs:comment "Actual occupation of a place during a movement."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass i:Place ;
+            owl:onProperty i:atPlace ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        i:Event .
+
+i:Movement a owl:Class ;
+    rdfs:label "Movement"@en ;
+    rdfs:comment "Action with actual visits and optionally a planned itinerary."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:subClassOf i:Action .
+
+i:StateAssertion a owl:Class ;
+    rdfs:label "State assertion"@en ;
+    rdfs:comment "Contextual state description; never a timeless fact about a moving object."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> .
+
+i:Action a owl:Class ;
+    rdfs:label "Action"@en ;
+    rdfs:comment "Event performed by one actor."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass i:Agent ;
+            owl:onProperty i:hasActor ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        i:Event .
+
+i:Event a owl:Class ;
+    rdfs:label "Event"@en ;
+    rdfs:comment "Occurrence linking time, place, actors and equipment."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> .
+
+<https://example.org/industrial/ontology/events> a owl:Ontology ;
+    rdfs:label "Events"@en ;
+    owl:versionInfo "1.0.0" .

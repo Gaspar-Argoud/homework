@@ -1,0 +1,4000 @@
+@prefix ex: <https://example.org/industrial/example/> .
+@prefix i: <https://example.org/industrial/> .
+@prefix onto: <https://ci.mines-stetienne.fr/kg/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+rdf:HTML a rdfs:Datatype ;
+    owl:sameAs rdf:HTML .
+
+rdf:PlainLiteral a rdfs:Datatype ;
+    owl:sameAs rdf:PlainLiteral .
+
+rdf:XMLLiteral a rdfs:Datatype ;
+    owl:sameAs rdf:XMLLiteral .
+
+rdf:first owl:sameAs rdf:first .
+
+rdf:langString a rdfs:Datatype ;
+    owl:sameAs rdf:langString .
+
+rdf:rest owl:sameAs rdf:rest .
+
+rdf:type owl:sameAs rdf:type .
+
+rdfs:Literal a rdfs:Datatype ;
+    owl:sameAs rdfs:Literal .
+
+rdfs:comment a owl:AnnotationProperty ;
+    owl:sameAs rdfs:comment .
+
+rdfs:domain owl:sameAs rdfs:domain .
+
+rdfs:isDefinedBy a owl:AnnotationProperty ;
+    owl:sameAs rdfs:isDefinedBy .
+
+rdfs:label a owl:AnnotationProperty ;
+    owl:sameAs rdfs:label .
+
+rdfs:range owl:sameAs rdfs:range .
+
+rdfs:seeAlso a owl:AnnotationProperty ;
+    owl:sameAs rdfs:seeAlso .
+
+rdfs:subClassOf owl:sameAs rdfs:subClassOf .
+
+rdfs:subPropertyOf owl:sameAs rdfs:subPropertyOf .
+
+xsd:NCName a rdfs:Datatype ;
+    owl:sameAs xsd:NCName .
+
+xsd:NMTOKEN a rdfs:Datatype ;
+    owl:sameAs xsd:NMTOKEN .
+
+xsd:Name a rdfs:Datatype ;
+    owl:sameAs xsd:Name .
+
+xsd:anyURI a rdfs:Datatype ;
+    owl:sameAs xsd:anyURI .
+
+xsd:base64Binary a rdfs:Datatype ;
+    owl:sameAs xsd:base64Binary .
+
+xsd:byte a rdfs:Datatype ;
+    owl:sameAs xsd:byte .
+
+xsd:date a rdfs:Datatype ;
+    owl:sameAs xsd:date .
+
+xsd:dateTimeStamp a rdfs:Datatype ;
+    owl:sameAs xsd:dateTimeStamp .
+
+xsd:double a rdfs:Datatype ;
+    owl:sameAs xsd:double .
+
+xsd:float a rdfs:Datatype ;
+    owl:sameAs xsd:float .
+
+xsd:hexBinary a rdfs:Datatype ;
+    owl:sameAs xsd:hexBinary .
+
+xsd:int a rdfs:Datatype ;
+    owl:sameAs xsd:int .
+
+xsd:language a rdfs:Datatype ;
+    owl:sameAs xsd:language .
+
+xsd:long a rdfs:Datatype ;
+    owl:sameAs xsd:long .
+
+xsd:negativeInteger a rdfs:Datatype ;
+    owl:sameAs xsd:negativeInteger .
+
+xsd:nonPositiveInteger a rdfs:Datatype ;
+    owl:sameAs xsd:nonPositiveInteger .
+
+xsd:normalizedString a rdfs:Datatype ;
+    owl:sameAs xsd:normalizedString .
+
+xsd:short a rdfs:Datatype ;
+    owl:sameAs xsd:short .
+
+xsd:time a rdfs:Datatype ;
+    owl:sameAs xsd:time .
+
+xsd:token a rdfs:Datatype ;
+    owl:sameAs xsd:token .
+
+xsd:unsignedByte a rdfs:Datatype ;
+    owl:sameAs xsd:unsignedByte .
+
+xsd:unsignedInt a rdfs:Datatype ;
+    owl:sameAs xsd:unsignedInt .
+
+xsd:unsignedLong a rdfs:Datatype ;
+    owl:sameAs xsd:unsignedLong .
+
+xsd:unsignedShort a rdfs:Datatype ;
+    owl:sameAs xsd:unsignedShort .
+
+owl:backwardCompatibleWith a owl:AnnotationProperty ;
+    owl:sameAs owl:backwardCompatibleWith .
+
+owl:deprecated a owl:AnnotationProperty ;
+    owl:sameAs owl:deprecated .
+
+owl:differentFrom owl:sameAs owl:differentFrom .
+
+owl:disjointWith owl:sameAs owl:disjointWith .
+
+owl:equivalentClass owl:sameAs owl:equivalentClass .
+
+owl:equivalentProperty owl:sameAs owl:equivalentProperty .
+
+owl:incompatibleWith a owl:AnnotationProperty ;
+    owl:sameAs owl:incompatibleWith .
+
+owl:inverseOf owl:sameAs owl:inverseOf .
+
+owl:onClass owl:sameAs owl:onClass .
+
+owl:onProperty owl:sameAs owl:onProperty .
+
+owl:priorVersion a owl:AnnotationProperty ;
+    owl:sameAs owl:priorVersion .
+
+owl:propertyChainAxiom owl:sameAs owl:propertyChainAxiom .
+
+owl:qualifiedCardinality owl:sameAs owl:qualifiedCardinality .
+
+owl:sameAs owl:sameAs owl:sameAs .
+
+owl:someValuesFrom owl:sameAs owl:someValuesFrom .
+
+owl:versionInfo a owl:AnnotationProperty ;
+    owl:sameAs owl:versionInfo .
+
+ssn:hasSubSystem rdfs:domain owl:Thing,
+        i:Device ;
+    rdfs:range owl:Thing,
+        i:Device ;
+    rdfs:subPropertyOf i:hasComponent ;
+    owl:sameAs ssn:hasSubSystem .
+
+<https://ci.mines-stetienne.fr/kg/> rdfs:label "RDF file with links to other relevant RDF files for the summer school"@en ;
+    rdfs:comment "This provides information about the industrial scenario for a production line that fills in, seals, and packages yoghurts. This file provides links to descriptions of the machines and environments that may be usable to complete the scenario."@en ;
+    rdfs:seeAlso <http://yggdrasil.interactions.ics.unisg.ch/environments/61/workspaces/102>,
+        <https://ci.mines-stetienne.fr/kg/ble-devices>,
+        <https://ci.mines-stetienne.fr/kg/cup-provider>,
+        <https://ci.mines-stetienne.fr/kg/dairy-product-provider>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/itm>,
+        <https://docs.google.com/document/d/1o3e5T8SiQ6ZZHlIWVESTfnZQDnnFq_yZmbmMrYPo3rQ/edit> ;
+    owl:sameAs <https://ci.mines-stetienne.fr/kg/> .
+
+<https://ci.mines-stetienne.fr/kg/#distributedProductionLine> a _:n8cdf2c6b0e5f474ea3e01ff41dfedf23b3,
+        owl:Thing,
+        ssn:System,
+        i:Device ;
+    rdfs:label "distributed summer school production line"@en ;
+    rdfs:comment "This is the production line that involves things from Switzerland for the summer school on AI for Industry 4.0."@en ;
+    owl:sameAs <https://ci.mines-stetienne.fr/kg/#distributedProductionLine> ;
+    ssn:hasSubSystem <https://ci.mines-stetienne.fr/kg/cup-provider#this>,
+        <https://ci.mines-stetienne.fr/kg/dairy-product-provider#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/bosch-apas#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/dx10#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/vl10#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/xy10#this>,
+        <https://yggdrasil.interactions.ics.unisg.ch/environments/61/workspaces/102/artifacts/leubot1> ;
+    onto:inputSystem <https://ci.mines-stetienne.fr/kg/itmfactory/vl10#this> ;
+    onto:outputSystem <https://ci.mines-stetienne.fr/kg/itmfactory/xy10#this> ;
+    i:hasComponent <https://ci.mines-stetienne.fr/kg/cup-provider#this>,
+        <https://ci.mines-stetienne.fr/kg/dairy-product-provider#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/bosch-apas#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/dx10#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/vl10#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/xy10#this>,
+        <https://yggdrasil.interactions.ics.unisg.ch/environments/61/workspaces/102/artifacts/leubot1> ;
+    i:offersFunction ex:carry,
+        ex:makeYoghurt .
+
+<https://ci.mines-stetienne.fr/kg/#productionLine> a _:n8cdf2c6b0e5f474ea3e01ff41dfedf23b3,
+        owl:Thing,
+        ssn:System,
+        i:Device,
+        i:ProductionLine ;
+    rdfs:label "summer school production line"@en ;
+    rdfs:comment "This is the basic production line in Saint-Étienne for the summer school on AI for Industry 4.0, comprising a storage rack, a filling machine, a potting machine, and a packaging machine."@en ;
+    owl:sameAs <https://ci.mines-stetienne.fr/kg/#productionLine> ;
+    ssn:hasSubSystem <https://ci.mines-stetienne.fr/kg/cup-provider#this>,
+        <https://ci.mines-stetienne.fr/kg/dairy-product-provider#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/bosch-apas#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/dx10#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/vl10#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/xy10#this> ;
+    onto:inputSystem <https://ci.mines-stetienne.fr/kg/itmfactory/vl10#this> ;
+    onto:outputSystem <https://ci.mines-stetienne.fr/kg/itmfactory/xy10#this> ;
+    i:hasComponent <https://ci.mines-stetienne.fr/kg/cup-provider#this>,
+        <https://ci.mines-stetienne.fr/kg/dairy-product-provider#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/bosch-apas#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/dx10#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/vl10#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/xy10#this> ;
+    i:installedAt ex:workshop ;
+    i:offersFunction ex:carry,
+        ex:makeYoghurt .
+
+onto:inputSystem owl:sameAs onto:inputSystem .
+
+onto:outputSystem owl:sameAs onto:outputSystem .
+
+ex:crateAtRack a owl:Thing,
+        i:Event,
+        i:PayloadPlacement ;
+    owl:sameAs ex:crateAtRack ;
+    i:atPlace ex:rack ;
+    i:occursAt ex:t0 ;
+    i:payload ex:crate .
+
+ex:drillPlacement a _:n6cc0c5f57d624a9fb889319ca154b16ab5,
+        owl:Thing,
+        i:Event,
+        i:ToolPlacement ;
+    owl:sameAs ex:drillPlacement ;
+    i:atPlace ex:rack ;
+    i:available false ;
+    i:occursDuring ex:window ;
+    i:placedTool ex:drill .
+
+ex:drop a _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event,
+        i:Release,
+        i:Transfer ;
+    owl:sameAs ex:drop ;
+    i:atPlace ex:workshop ;
+    i:availableAfterReleaseAt ex:workshop ;
+    i:hasActor ex:robot1 ;
+    i:leavesPayloadAt ex:workshop ;
+    i:occursAt ex:tDrop ;
+    i:payload ex:crate ;
+    i:releasesPick ex:pickup ;
+    i:succeeded true .
+
+ex:failedLoad a _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event,
+        i:Transfer ;
+    owl:sameAs ex:failedLoad ;
+    i:atPlace ex:rack ;
+    i:expectsState ex:loaded ;
+    i:hasActor ex:robot1 ;
+    i:occursDuring ex:aTime ;
+    i:realizesFunction ex:carry ;
+    i:requiresState ex:empty ;
+    i:succeeded false .
+
+ex:load a _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event,
+        i:Transfer ;
+    owl:sameAs ex:load ;
+    i:atPlace ex:rack ;
+    i:establishesState ex:loaded ;
+    i:expectsState ex:loaded ;
+    i:hasActor ex:robot1 ;
+    i:occursAt ex:t0 ;
+    i:realizesFunction ex:carry ;
+    i:requiresState ex:empty ;
+    i:succeeded true .
+
+ex:move1 a _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event,
+        i:Movement ;
+    owl:sameAs ex:move1 ;
+    i:carries ex:crate ;
+    i:endsAt ex:workshop ;
+    i:hasActor ex:robot1 ;
+    i:hasVisit ex:v1,
+        ex:v2,
+        ex:v3 ;
+    i:leavesPayloadAt ex:workshop ;
+    i:occursDuring ex:move1Time ;
+    i:startsAt ex:rack ;
+    i:usesItinerary ex:routeA .
+
+ex:move2 a _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event,
+        i:Movement ;
+    owl:sameAs ex:move2 ;
+    i:endsAt ex:crossing ;
+    i:hasActor ex:robot2 ;
+    i:hasVisit ex:visitRobot2 ;
+    i:occursDuring ex:bTime ;
+    i:startsAt ex:crossing .
+
+ex:preflight a owl:Thing,
+        i:Event ;
+    owl:sameAs ex:preflight ;
+    i:atPlace ex:rack ;
+    i:occursDuring ex:preflightTime .
+
+ex:routeDisjoint a owl:Thing,
+        i:Itinerary ;
+    owl:sameAs ex:routeDisjoint ;
+    i:assignedTo ex:robot2 ;
+    i:hasLeg ex:legDisjoint .
+
+ex:spannerPlacement a _:n6cc0c5f57d624a9fb889319ca154b16ab5,
+        owl:Thing,
+        i:Event,
+        i:ToolPlacement ;
+    owl:sameAs ex:spannerPlacement ;
+    i:atPlace ex:rackBay ;
+    i:available true ;
+    i:occursDuring ex:window ;
+    i:placedTool ex:spanner .
+
+ex:startEvent a owl:Thing,
+        i:Event ;
+    owl:sameAs ex:startEvent ;
+    i:atPlace ex:rack ;
+    i:occursAt ex:t0 .
+
+ex:transferLink a owl:Thing,
+        i:Connection ;
+    owl:sameAs ex:transferLink ;
+    i:fromPoint ex:vl10Outlet ;
+    i:toPoint ex:dx10Inlet .
+
+<http://yggdrasil.interactions.ics.unisg.ch/environments/61/workspaces/102> owl:sameAs <http://yggdrasil.interactions.ics.unisg.ch/environments/61/workspaces/102> .
+
+<https://ci.mines-stetienne.fr/kg/ble-devices> owl:sameAs <https://ci.mines-stetienne.fr/kg/ble-devices> .
+
+<https://ci.mines-stetienne.fr/kg/cup-provider> owl:sameAs <https://ci.mines-stetienne.fr/kg/cup-provider> .
+
+<https://ci.mines-stetienne.fr/kg/dairy-product-provider> owl:sameAs <https://ci.mines-stetienne.fr/kg/dairy-product-provider> .
+
+<https://ci.mines-stetienne.fr/kg/itmfactory/itm> owl:sameAs <https://ci.mines-stetienne.fr/kg/itmfactory/itm> .
+
+<https://docs.google.com/document/d/1o3e5T8SiQ6ZZHlIWVESTfnZQDnnFq_yZmbmMrYPo3rQ/edit> owl:sameAs <https://docs.google.com/document/d/1o3e5T8SiQ6ZZHlIWVESTfnZQDnnFq_yZmbmMrYPo3rQ/edit> .
+
+ex:drill a owl:Thing,
+        i:Device,
+        i:Tool ;
+    owl:sameAs ex:drill .
+
+ex:legA a _:n691ea62f35844be7ab7c159409aafed5b1,
+        _:n691ea62f35844be7ab7c159409aafed5b2,
+        owl:Thing,
+        i:Leg ;
+    owl:sameAs ex:legA ;
+    i:legIndex "1"^^xsd:positiveInteger ;
+    i:legInterval ex:aTime ;
+    i:traverses ex:crossing .
+
+ex:legB a _:n691ea62f35844be7ab7c159409aafed5b1,
+        _:n691ea62f35844be7ab7c159409aafed5b2,
+        owl:Thing,
+        i:Leg ;
+    owl:sameAs ex:legB ;
+    i:legIndex "1"^^xsd:positiveInteger ;
+    i:legInterval ex:bTime ;
+    i:traverses ex:crossing .
+
+ex:legDisjoint a _:n691ea62f35844be7ab7c159409aafed5b1,
+        _:n691ea62f35844be7ab7c159409aafed5b2,
+        owl:Thing,
+        i:Leg ;
+    owl:sameAs ex:legDisjoint ;
+    i:legIndex "1"^^xsd:positiveInteger ;
+    i:legInterval ex:bTime ;
+    i:traverses ex:sideLane .
+
+ex:legLater a _:n691ea62f35844be7ab7c159409aafed5b1,
+        _:n691ea62f35844be7ab7c159409aafed5b2,
+        owl:Thing,
+        i:Leg ;
+    owl:sameAs ex:legLater ;
+    i:legIndex "1"^^xsd:positiveInteger ;
+    i:legInterval ex:later ;
+    i:traverses ex:crossing .
+
+ex:legTouch a _:n691ea62f35844be7ab7c159409aafed5b1,
+        _:n691ea62f35844be7ab7c159409aafed5b2,
+        owl:Thing,
+        i:Leg ;
+    owl:sameAs ex:legTouch ;
+    i:legIndex "1"^^xsd:positiveInteger ;
+    i:legInterval ex:touchTime ;
+    i:traverses ex:crossing .
+
+ex:pickup a _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event,
+        i:Pick,
+        i:Transfer ;
+    owl:sameAs ex:pickup ;
+    i:atPlace ex:rack ;
+    i:hasActor ex:robot1 ;
+    i:occursAt ex:t0 ;
+    i:payload ex:crate ;
+    i:succeeded true .
+
+ex:spanner a owl:Thing,
+        i:Device,
+        i:Tool ;
+    owl:sameAs ex:spanner .
+
+ex:tDrop a owl:Thing,
+        i:Instant,
+        i:TemporalEntity ;
+    owl:sameAs ex:tDrop ;
+    i:timeValue "2026-11-16T10:11:00+00:00"^^xsd:dateTime .
+
+ex:v1 a _:n6cc0c5f57d624a9fb889319ca154b16ab6,
+        owl:Thing,
+        i:Event,
+        i:Visit ;
+    owl:sameAs ex:v1 ;
+    i:atPlace ex:rack ;
+    i:occursDuring ex:firstVisitTime ;
+    i:visitIndex "1"^^xsd:positiveInteger .
+
+ex:v2 a _:n6cc0c5f57d624a9fb889319ca154b16ab6,
+        owl:Thing,
+        i:Event,
+        i:Visit ;
+    owl:sameAs ex:v2 ;
+    i:atPlace ex:crossing ;
+    i:occursDuring ex:aTime ;
+    i:visitIndex "2"^^xsd:positiveInteger .
+
+ex:v3 a _:n6cc0c5f57d624a9fb889319ca154b16ab6,
+        owl:Thing,
+        i:Event,
+        i:Visit ;
+    owl:sameAs ex:v3 ;
+    i:atPlace ex:workshop ;
+    i:occursDuring ex:lastVisitTime ;
+    i:visitIndex "3"^^xsd:positiveInteger .
+
+ex:visitRobot2 a _:n6cc0c5f57d624a9fb889319ca154b16ab6,
+        owl:Thing,
+        i:Event,
+        i:Visit ;
+    owl:sameAs ex:visitRobot2 ;
+    i:atPlace ex:crossing ;
+    i:occursDuring ex:bTime ;
+    i:visitIndex "1"^^xsd:positiveInteger .
+
+"2026-11-16T09:55:00+00:00"^^xsd:dateTime a rdfs:Datatype,
+        xsd:dateTime ;
+    owl:sameAs "2026-11-16T09:55:00+00:00"^^xsd:dateTime .
+
+"2026-11-16T09:59:00+00:00"^^xsd:dateTime a rdfs:Datatype,
+        xsd:dateTime ;
+    owl:sameAs "2026-11-16T09:59:00+00:00"^^xsd:dateTime .
+
+"2026-11-16T10:02:00+00:00"^^xsd:dateTime a rdfs:Datatype,
+        xsd:dateTime ;
+    owl:sameAs "2026-11-16T10:02:00+00:00"^^xsd:dateTime .
+
+"2026-11-16T10:05:00+00:00"^^xsd:dateTime a rdfs:Datatype,
+        xsd:dateTime ;
+    owl:sameAs "2026-11-16T10:05:00+00:00"^^xsd:dateTime .
+
+"2026-11-16T10:06:00+00:00"^^xsd:dateTime a rdfs:Datatype,
+        xsd:dateTime ;
+    owl:sameAs "2026-11-16T10:06:00+00:00"^^xsd:dateTime .
+
+"2026-11-16T10:10:00+00:00"^^xsd:dateTime a rdfs:Datatype,
+        xsd:dateTime ;
+    owl:sameAs "2026-11-16T10:10:00+00:00"^^xsd:dateTime .
+
+"2026-11-16T10:11:00+00:00"^^xsd:dateTime a rdfs:Datatype,
+        xsd:dateTime ;
+    owl:sameAs "2026-11-16T10:11:00+00:00"^^xsd:dateTime .
+
+"2"^^xsd:positiveInteger a rdfs:Datatype,
+        xsd:decimal,
+        xsd:integer,
+        xsd:nonNegativeInteger,
+        xsd:positiveInteger ;
+    owl:sameAs "2"^^xsd:positiveInteger .
+
+"3"^^xsd:positiveInteger a rdfs:Datatype,
+        xsd:decimal,
+        xsd:integer,
+        xsd:nonNegativeInteger,
+        xsd:positiveInteger ;
+    owl:sameAs "3"^^xsd:positiveInteger .
+
+"empty" a rdfs:Datatype,
+        xsd:string ;
+    owl:sameAs "empty" .
+
+"loaded" a rdfs:Datatype,
+        xsd:string ;
+    owl:sameAs "loaded" .
+
+"Action"@en owl:sameAs "Action"@en .
+
+"Action invocation of a persistent capability."@en owl:sameAs "Action invocation of a persistent capability."@en .
+
+"Action with actual visits and optionally a planned itinerary."@en owl:sameAs "Action with actual visits and optionally a planned itinerary."@en .
+
+"Actor responsible for an action."@en owl:sameAs "Actor responsible for an action."@en .
+
+"Actual occupation of a place during a movement."@en owl:sameAs "Actual occupation of a place during a movement."@en .
+
+"Actual visit belonging to a movement."@en owl:sameAs "Actual visit belonging to a movement."@en .
+
+"Agent"@en owl:sameAs "Agent"@en .
+
+"Agent expected to follow an itinerary."@en owl:sameAs "Agent expected to follow an itinerary."@en .
+
+"Allen overlap: a.begin < b.begin < a.end < b.end."@en owl:sameAs "Allen overlap: a.begin < b.begin < a.end < b.end."@en .
+
+"An interface of a device."@en owl:sameAs "An interface of a device."@en .
+
+"An observation of a payload at a place."@en owl:sameAs "An observation of a payload at a place."@en .
+
+"Capability to move an item."@en owl:sameAs "Capability to move an item."@en .
+
+"Capability to transform a workpiece."@en owl:sameAs "Capability to transform a workpiece."@en .
+
+"Composite industrial system."@en owl:sameAs "Composite industrial system."@en .
+
+"Condition specified by a function; not assumed to hold."@en owl:sameAs "Condition specified by a function; not assumed to hold."@en .
+
+"Connection"@en owl:sameAs "Connection"@en .
+
+"Connection point"@en owl:sameAs "Connection point"@en .
+
+"Contains a proper part meeting its boundary."@en owl:sameAs "Contains a proper part meeting its boundary."@en .
+
+"Contains a proper part strictly in its interior."@en owl:sameAs "Contains a proper part strictly in its interior."@en .
+
+"Contextual state description; never a timeless fact about a moving object."@en owl:sameAs "Contextual state description; never a timeless fact about a moving object."@en .
+
+"Corridor"@en owl:sameAs "Corridor"@en .
+
+"Corridor region."@en owl:sameAs "Corridor region."@en .
+
+"Destination interface of the connection."@en owl:sameAs "Destination interface of the connection."@en .
+
+"Device"@en owl:sameAs "Device"@en .
+
+"Device described by a state assertion."@en owl:sameAs "Device described by a state assertion."@en .
+
+"Device that offers a persistent function."@en owl:sameAs "Device that offers a persistent function."@en .
+
+"Different agents may occupy a common region at overlapping times. This is not a proved physical collision."@en owl:sameAs "Different agents may occupy a common region at overlapping times. This is not a proved physical collision."@en .
+
+"Directed physical connection between two interfaces."@en owl:sameAs "Directed physical connection between two interfaces."@en .
+
+"Disconnected regions, with no common point."@en owl:sameAs "Disconnected regions, with no common point."@en .
+
+"Earlier pick of this payload by the actor of the release."@en owl:sameAs "Earlier pick of this payload by the actor of the release."@en .
+
+"Earlier start and same end."@en owl:sameAs "Earlier start and same end."@en .
+
+"Effect justified by an explicitly successful action; scoped to that occurrence."@en owl:sameAs "Effect justified by an explicitly successful action; scoped to that occurrence."@en .
+
+"Entity capable of acting; does not imply a human identity."@en owl:sameAs "Entity capable of acting; does not imply a human identity."@en .
+
+"Equipment composition; includes indirect components."@en owl:sameAs "Equipment composition; includes indirect components."@en .
+
+"Equipment that can be used to perform a task."@en owl:sameAs "Equipment that can be used to perform a task."@en .
+
+"Event"@en owl:sameAs "Event"@en .
+
+"Event performed by one actor."@en owl:sameAs "Event performed by one actor."@en .
+
+"Events"@en owl:sameAs "Events"@en .
+
+"Expected effect of an action, conditional on success."@en owl:sameAs "Expected effect of an action, conditional on success."@en .
+
+"Expected state on successful execution; failure does not establish it."@en owl:sameAs "Expected state on successful execution; failure does not establish it."@en .
+
+"Explicit execution outcome; absence is not success."@en owl:sameAs "Explicit execution outcome; absence is not success."@en .
+
+"Explicit observation, not inferred from the absence of a reservation."@en owl:sameAs "Explicit observation, not inferred from the absence of a reservation."@en .
+
+"Factory"@en owl:sameAs "Factory"@en .
+
+"Function"@en owl:sameAs "Function"@en .
+
+"Functions"@en owl:sameAs "Functions"@en .
+
+"Input area"@en owl:sameAs "Input area"@en .
+
+"Instant"@en owl:sameAs "Instant"@en .
+
+"Instant of a punctual event."@en owl:sameAs "Instant of a punctual event."@en .
+
+"Instant or interval used to date an observation or event."@en owl:sameAs "Instant or interval used to date an observation or event."@en .
+
+"Interface accepting material."@en owl:sameAs "Interface accepting material."@en .
+
+"Interface belonging to a device."@en owl:sameAs "Interface belonging to a device."@en .
+
+"Interface delivering material."@en owl:sameAs "Interface delivering material."@en .
+
+"Interiors intersect and neither region contains the other."@en owl:sameAs "Interiors intersect and neither region contains the other."@en .
+
+"Interval"@en owl:sameAs "Interval"@en .
+
+"Interval bounding an event."@en owl:sameAs "Interval bounding an event."@en .
+
+"Inverse of spatial partOf."@en owl:sameAs "Inverse of spatial partOf."@en .
+
+"Itineraries"@en owl:sameAs "Itineraries"@en .
+
+"Itinerary"@en owl:sameAs "Itinerary"@en .
+
+"Known exclusive end; optional for partially described intervals."@en owl:sameAs "Known exclusive end; optional for partially described intervals."@en .
+
+"Known inclusive start; optional for partially described intervals."@en owl:sameAs "Known inclusive start; optional for partially described intervals."@en .
+
+"Later start and same end."@en owl:sameAs "Later start and same end."@en .
+
+"Leg"@en owl:sameAs "Leg"@en .
+
+"Loading or unloading action."@en owl:sameAs "Loading or unloading action."@en .
+
+"Location of the first observed visit of this movement."@en owl:sameAs "Location of the first observed visit of this movement."@en .
+
+"Location of the last observed visit of this movement."@en owl:sameAs "Location of the last observed visit of this movement."@en .
+
+"Location of the payload just after a completed move or a valid release."@en owl:sameAs "Location of the payload just after a completed move or a valid release."@en .
+
+"Machine"@en owl:sameAs "Machine"@en .
+
+"Machine able to act as an agent."@en owl:sameAs "Machine able to act as an agent."@en .
+
+"Machines"@en owl:sameAs "Machines"@en .
+
+"Machines linked from an output interface to an input interface."@en owl:sameAs "Machines linked from an output interface to an input interface."@en .
+
+"Manufacturing function"@en owl:sameAs "Manufacturing function"@en .
+
+"Movable object that a robot can carry."@en owl:sameAs "Movable object that a robot can carry."@en .
+
+"Movement"@en owl:sameAs "Movement"@en .
+
+"Non-empty overlap of half-open intervals; touching endpoints alone do not overlap."@en owl:sameAs "Non-empty overlap of half-open intervals; touching endpoints alone do not overlap."@en .
+
+"Non-empty time extent; numeric comparison uses half-open intervals [begin,end). Missing bounds remain unknown."@en owl:sameAs "Non-empty time extent; numeric comparison uses half-open intervals [begin,end). Missing bounds remain unknown."@en .
+
+"Object involved in the occurrence."@en owl:sameAs "Object involved in the occurrence."@en .
+
+"Occupied spatial region of a leg."@en owl:sameAs "Occupied spatial region of a leg."@en .
+
+"Occurrence linking time, place, actors and equipment."@en owl:sameAs "Occurrence linking time, place, actors and equipment."@en .
+
+"One interval ends exactly when the other begins."@en owl:sameAs "One interval ends exactly when the other begins."@en .
+
+"One-based leg order within an itinerary."@en owl:sameAs "One-based leg order within an itinerary."@en .
+
+"One-based order of visits within one movement."@en owl:sameAs "One-based order of visits within one movement."@en .
+
+"Ordered segment of an itinerary."@en owl:sameAs "Ordered segment of an itinerary."@en .
+
+"Output area"@en owl:sameAs "Output area"@en .
+
+"Overlaps the end of the other."@en owl:sameAs "Overlaps the end of the other."@en .
+
+"Payload"@en owl:sameAs "Payload"@en .
+
+"Payload held during the observed movement."@en owl:sameAs "Payload held during the observed movement."@en .
+
+"Payload placement"@en owl:sameAs "Payload placement"@en .
+
+"Persistent capability offered by a device or its component."@en owl:sameAs "Persistent capability offered by a device or its component."@en .
+
+"Persistent capability; distinct from a dated execution event."@en owl:sameAs "Persistent capability; distinct from a dated execution event."@en .
+
+"Physical equipment of an industrial facility."@en owl:sameAs "Physical equipment of an industrial facility."@en .
+
+"Pick"@en owl:sameAs "Pick"@en .
+
+"Place"@en owl:sameAs "Place"@en .
+
+"Place at which a completed release makes the payload available again."@en owl:sameAs "Place at which a completed release makes the payload available again."@en .
+
+"Places"@en owl:sameAs "Places"@en .
+
+"Planned occupancy interval of a leg."@en owl:sameAs "Planned occupancy interval of a leg."@en .
+
+"Planned occupation of a route segment during an interval."@en owl:sameAs "Planned occupation of a route segment during an interval."@en .
+
+"Planned route; it does not prove the robot actually visited its places."@en owl:sameAs "Planned route; it does not prove the robot actually visited its places."@en .
+
+"Production line"@en owl:sameAs "Production line"@en .
+
+"Proper part meeting the outer boundary."@en owl:sameAs "Proper part meeting the outer boundary."@en .
+
+"Proper part strictly inside the outer boundary."@en owl:sameAs "Proper part strictly inside the outer boundary."@en .
+
+"Punctual temporal entity."@en owl:sameAs "Punctual temporal entity."@en .
+
+"RDF file with links to other relevant RDF files for the summer school"@en owl:sameAs "RDF file with links to other relevant RDF files for the summer school"@en .
+
+"Region in which this occurrence takes place."@en owl:sameAs "Region in which this occurrence takes place."@en .
+
+"Regions have no common points."@en owl:sameAs "Regions have no common points."@en .
+
+"Regions have overlapping interiors; this groups several RCC8 base relations."@en owl:sameAs "Regions have overlapping interiors; this groups several RCC8 base relations."@en .
+
+"Regions share a boundary but not their interiors."@en owl:sameAs "Regions share a boundary but not their interiors."@en .
+
+"Regions touch at their boundaries while their interiors are disjoint."@en owl:sameAs "Regions touch at their boundaries while their interiors are disjoint."@en .
+
+"Regions with identical spatial extent."@en owl:sameAs "Regions with identical spatial extent."@en .
+
+"Release"@en owl:sameAs "Release"@en .
+
+"Required condition of an action, not proof that it holds."@en owl:sameAs "Required condition of an action, not proof that it holds."@en .
+
+"Robot"@en owl:sameAs "Robot"@en .
+
+"Route associated with a movement; observations remain separate."@en owl:sameAs "Route associated with a movement; observations remain separate."@en .
+
+"Same endpoints, without identifying the RDF resources."@en owl:sameAs "Same endpoints, without identifying the RDF resources."@en .
+
+"Same start and earlier end."@en owl:sameAs "Same start and earlier end."@en .
+
+"Same start and later end."@en owl:sameAs "Same start and later end."@en .
+
+"Source interface of the connection."@en owl:sameAs "Source interface of the connection."@en .
+
+"Spatial containment, including indirect containment."@en owl:sameAs "Spatial containment, including indirect containment."@en .
+
+"Spatial region at the granularity chosen for the facility."@en owl:sameAs "Spatial region at the granularity chosen for the facility."@en .
+
+"Starts after the other ends."@en owl:sameAs "Starts after the other ends."@en .
+
+"Starts when the other ends."@en owl:sameAs "Starts when the other ends."@en .
+
+"State assertion"@en owl:sameAs "State assertion"@en .
+
+"State value, such as loaded or empty."@en owl:sameAs "State value, such as loaded or empty."@en .
+
+"Static installation location; not the changing position of a mobile robot."@en owl:sameAs "Static installation location; not the changing position of a mobile robot."@en .
+
+"Strict interval inclusion: b.begin < a.begin and a.end < b.end."@en owl:sameAs "Strict interval inclusion: b.begin < a.begin and a.end < b.end."@en .
+
+"Strict precedence: one interval ends before the other starts."@en owl:sameAs "Strict precedence: one interval ends before the other starts."@en .
+
+"Strictly contains the other interval."@en owl:sameAs "Strictly contains the other interval."@en .
+
+"Successful or attempted collection of a payload."@en owl:sameAs "Successful or attempted collection of a payload."@en .
+
+"Successful or attempted deposit of a payload."@en owl:sameAs "Successful or attempted deposit of a payload."@en .
+
+"Temporal entity"@en owl:sameAs "Temporal entity"@en .
+
+"The plans share or have intersecting route regions."@en owl:sameAs "The plans share or have intersecting route regions."@en .
+
+"This is the basic production line in Saint-Étienne for the summer school on AI for Industry 4.0, comprising a storage rack, a filling machine, a potting machine, and a packaging machine."@en owl:sameAs "This is the basic production line in Saint-Étienne for the summer school on AI for Industry 4.0, comprising a storage rack, a filling machine, a potting machine, and a packaging machine."@en .
+
+"This is the production line that involves things from Switzerland for the summer school on AI for Industry 4.0."@en owl:sameAs "This is the production line that involves things from Switzerland for the summer school on AI for Industry 4.0."@en .
+
+"This provides information about the industrial scenario for a production line that fills in, seals, and packages yoghurts. This file provides links to descriptions of the machines and environments that may be usable to complete the scenario."@en owl:sameAs "This provides information about the industrial scenario for a production line that fills in, seals, and packages yoghurts. This file provides links to descriptions of the machines and environments that may be usable to complete the scenario."@en .
+
+"Time"@en owl:sameAs "Time"@en .
+
+"Time-scoped tool location and explicitly reported availability."@en owl:sameAs "Time-scoped tool location and explicitly reported availability."@en .
+
+"Timestamp of a punctual entity."@en owl:sameAs "Timestamp of a punctual entity."@en .
+
+"Tool"@en owl:sameAs "Tool"@en .
+
+"Tool concerned by an availability observation."@en owl:sameAs "Tool concerned by an availability observation."@en .
+
+"Tool placement"@en owl:sameAs "Tool placement"@en .
+
+"Transfer"@en owl:sameAs "Transfer"@en .
+
+"Transport function"@en owl:sameAs "Transport function"@en .
+
+"Visit"@en owl:sameAs "Visit"@en .
+
+"Warehouse"@en owl:sameAs "Warehouse"@en .
+
+"Warehouse region."@en owl:sameAs "Warehouse region."@en .
+
+"Workshop"@en owl:sameAs "Workshop"@en .
+
+"Workshop region."@en owl:sameAs "Workshop region."@en .
+
+"adjacent to"@en owl:sameAs "adjacent to"@en .
+
+"after"@en owl:sameAs "after"@en .
+
+"assigned to"@en owl:sameAs "assigned to"@en .
+
+"at place"@en owl:sameAs "at place"@en .
+
+"available"@en owl:sameAs "available"@en .
+
+"available after release at"@en owl:sameAs "available after release at"@en .
+
+"before"@en owl:sameAs "before"@en .
+
+"begin"@en owl:sameAs "begin"@en .
+
+"carries"@en owl:sameAs "carries"@en .
+
+"contains"@en owl:sameAs "contains"@en .
+
+"containsInterval"@en owl:sameAs "containsInterval"@en .
+
+"directly feeds"@en owl:sameAs "directly feeds"@en .
+
+"distributed summer school production line"@en owl:sameAs "distributed summer school production line"@en .
+
+"during"@en owl:sameAs "during"@en .
+
+"end"@en owl:sameAs "end"@en .
+
+"ends at"@en owl:sameAs "ends at"@en .
+
+"equalTime"@en owl:sameAs "equalTime"@en .
+
+"establishes state"@en owl:sameAs "establishes state"@en .
+
+"expects state"@en owl:sameAs "expects state"@en .
+
+"finishedBy"@en owl:sameAs "finishedBy"@en .
+
+"finishes"@en owl:sameAs "finishes"@en .
+
+"from point"@en owl:sameAs "from point"@en .
+
+"has actor"@en owl:sameAs "has actor"@en .
+
+"has component"@en owl:sameAs "has component"@en .
+
+"has connection point"@en owl:sameAs "has connection point"@en .
+
+"has leg"@en owl:sameAs "has leg"@en .
+
+"has visit"@en owl:sameAs "has visit"@en .
+
+"installed at"@en owl:sameAs "installed at"@en .
+
+"leaves payload at"@en owl:sameAs "leaves payload at"@en .
+
+"leg index"@en owl:sameAs "leg index"@en .
+
+"leg interval"@en owl:sameAs "leg interval"@en .
+
+"meets"@en owl:sameAs "meets"@en .
+
+"metBy"@en owl:sameAs "metBy"@en .
+
+"occurs at"@en owl:sameAs "occurs at"@en .
+
+"occurs during"@en owl:sameAs "occurs during"@en .
+
+"of entity"@en owl:sameAs "of entity"@en .
+
+"offers function"@en owl:sameAs "offers function"@en .
+
+"overlappedBy"@en owl:sameAs "overlappedBy"@en .
+
+"overlaps"@en owl:sameAs "overlaps"@en .
+
+"part of"@en owl:sameAs "part of"@en .
+
+"payload"@en owl:sameAs "payload"@en .
+
+"placed tool"@en owl:sameAs "placed tool"@en .
+
+"potential conflict with"@en owl:sameAs "potential conflict with"@en .
+
+"rccDC"@en owl:sameAs "rccDC"@en .
+
+"rccEC"@en owl:sameAs "rccEC"@en .
+
+"rccEQ"@en owl:sameAs "rccEQ"@en .
+
+"rccNTPP"@en owl:sameAs "rccNTPP"@en .
+
+"rccNTPPI"@en owl:sameAs "rccNTPPI"@en .
+
+"rccPO"@en owl:sameAs "rccPO"@en .
+
+"rccTPP"@en owl:sameAs "rccTPP"@en .
+
+"rccTPPI"@en owl:sameAs "rccTPPI"@en .
+
+"realizes function"@en owl:sameAs "realizes function"@en .
+
+"releases pick"@en owl:sameAs "releases pick"@en .
+
+"requires"@en owl:sameAs "requires"@en .
+
+"requires state"@en owl:sameAs "requires state"@en .
+
+"spatially crosses"@en owl:sameAs "spatially crosses"@en .
+
+"spatially disjoint"@en owl:sameAs "spatially disjoint"@en .
+
+"spatially intersects"@en owl:sameAs "spatially intersects"@en .
+
+"startedBy"@en owl:sameAs "startedBy"@en .
+
+"starts"@en owl:sameAs "starts"@en .
+
+"starts at"@en owl:sameAs "starts at"@en .
+
+"state name"@en owl:sameAs "state name"@en .
+
+"succeeded"@en owl:sameAs "succeeded"@en .
+
+"summer school production line"@en owl:sameAs "summer school production line"@en .
+
+"temporally intersects"@en owl:sameAs "temporally intersects"@en .
+
+"time value"@en owl:sameAs "time value"@en .
+
+"to point"@en owl:sameAs "to point"@en .
+
+"traverses"@en owl:sameAs "traverses"@en .
+
+"uses itinerary"@en owl:sameAs "uses itinerary"@en .
+
+"visit index"@en owl:sameAs "visit index"@en .
+
+"yields"@en owl:sameAs "yields"@en .
+
+owl:Nothing a owl:Class ;
+    rdfs:subClassOf _:n691ea62f35844be7ab7c159409aafed5b1,
+        _:n691ea62f35844be7ab7c159409aafed5b2,
+        _:n6cc0c5f57d624a9fb889319ca154b16ab5,
+        _:n6cc0c5f57d624a9fb889319ca154b16ab6,
+        _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        _:n8cdf2c6b0e5f474ea3e01ff41dfedf23b3,
+        owl:Nothing,
+        owl:Thing,
+        i:Action,
+        i:Agent,
+        i:Connection,
+        i:ConnectionPoint,
+        i:Corridor,
+        i:Device,
+        i:Event,
+        i:Function,
+        i:InputArea,
+        i:Instant,
+        i:Interval,
+        i:Itinerary,
+        i:Leg,
+        i:Machine,
+        i:ManufacturingFunction,
+        i:Movement,
+        i:OutputArea,
+        i:Payload,
+        i:PayloadPlacement,
+        i:Pick,
+        i:Place,
+        i:ProductionLine,
+        i:Release,
+        i:Robot,
+        i:StateAssertion,
+        i:TemporalEntity,
+        i:Tool,
+        i:ToolPlacement,
+        i:Transfer,
+        i:TransportFunction,
+        i:Visit,
+        i:Warehouse,
+        i:Workshop ;
+    owl:equivalentClass owl:Nothing ;
+    owl:sameAs owl:Nothing .
+
+ssn:System owl:sameAs ssn:System .
+
+i:assignedTo a owl:ObjectProperty ;
+    rdfs:label "assigned to"@en ;
+    rdfs:comment "Agent expected to follow an itinerary."@en ;
+    rdfs:domain owl:Thing,
+        i:Itinerary ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/itineraries> ;
+    rdfs:range owl:Thing,
+        i:Agent ;
+    rdfs:subPropertyOf i:assignedTo ;
+    owl:equivalentProperty i:assignedTo ;
+    owl:sameAs i:assignedTo .
+
+i:available a owl:DatatypeProperty ;
+    rdfs:label "available"@en ;
+    rdfs:comment "Explicit observation, not inferred from the absence of a reservation."@en ;
+    rdfs:domain _:n6cc0c5f57d624a9fb889319ca154b16ab5,
+        owl:Thing,
+        i:Event,
+        i:ToolPlacement ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range xsd:boolean ;
+    rdfs:subPropertyOf i:available ;
+    owl:equivalentProperty i:available ;
+    owl:sameAs i:available .
+
+i:availableAfterReleaseAt a owl:ObjectProperty ;
+    rdfs:label "available after release at"@en ;
+    rdfs:comment "Place at which a completed release makes the payload available again."@en ;
+    rdfs:domain _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event,
+        i:Release,
+        i:Transfer ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range owl:Thing,
+        i:Place ;
+    rdfs:subPropertyOf i:availableAfterReleaseAt ;
+    owl:equivalentProperty i:availableAfterReleaseAt ;
+    owl:sameAs i:availableAfterReleaseAt .
+
+i:begin a owl:DatatypeProperty ;
+    rdfs:label "begin"@en ;
+    rdfs:comment "Known inclusive start; optional for partially described intervals."@en ;
+    rdfs:domain owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf i:begin ;
+    owl:equivalentProperty i:begin ;
+    owl:sameAs i:begin .
+
+i:carries a owl:ObjectProperty ;
+    rdfs:label "carries"@en ;
+    rdfs:comment "Payload held during the observed movement."@en ;
+    rdfs:domain _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event,
+        i:Movement ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range owl:Thing,
+        i:Payload ;
+    rdfs:subPropertyOf i:carries ;
+    owl:equivalentProperty i:carries ;
+    owl:sameAs i:carries .
+
+i:directlyFeeds a owl:ObjectProperty ;
+    rdfs:label "directly feeds"@en ;
+    rdfs:comment "Machines linked from an output interface to an input interface."@en ;
+    rdfs:domain _:n8cdf2c6b0e5f474ea3e01ff41dfedf23b3,
+        owl:Thing,
+        i:Device,
+        i:Machine ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:range _:n8cdf2c6b0e5f474ea3e01ff41dfedf23b3,
+        owl:Thing,
+        i:Device,
+        i:Machine ;
+    rdfs:subPropertyOf i:directlyFeeds ;
+    owl:equivalentProperty i:directlyFeeds ;
+    owl:sameAs i:directlyFeeds .
+
+i:end a owl:DatatypeProperty ;
+    rdfs:label "end"@en ;
+    rdfs:comment "Known exclusive end; optional for partially described intervals."@en ;
+    rdfs:domain owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf i:end ;
+    owl:equivalentProperty i:end ;
+    owl:sameAs i:end .
+
+i:endsAt a owl:ObjectProperty ;
+    rdfs:label "ends at"@en ;
+    rdfs:comment "Location of the last observed visit of this movement."@en ;
+    rdfs:domain _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event,
+        i:Movement ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range owl:Thing,
+        i:Place ;
+    rdfs:subPropertyOf i:endsAt ;
+    owl:equivalentProperty i:endsAt ;
+    owl:sameAs i:endsAt .
+
+i:establishesState a owl:ObjectProperty ;
+    rdfs:label "establishes state"@en ;
+    rdfs:comment "Effect justified by an explicitly successful action; scoped to that occurrence."@en ;
+    rdfs:domain _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range owl:Thing,
+        i:StateAssertion ;
+    rdfs:subPropertyOf i:establishesState ;
+    owl:equivalentProperty i:establishesState ;
+    owl:sameAs i:establishesState .
+
+ex:dx10Inlet a owl:Thing,
+        i:ConnectionPoint,
+        i:InputArea ;
+    owl:sameAs ex:dx10Inlet .
+
+ex:unknownA a owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    owl:sameAs ex:unknownA ;
+    i:before ex:unknownB,
+        ex:unknownC .
+
+ex:unknownB a owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    owl:sameAs ex:unknownB ;
+    i:after ex:unknownA ;
+    i:meets ex:unknownC .
+
+ex:unknownC a owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    owl:sameAs ex:unknownC ;
+    i:after ex:unknownA ;
+    i:metBy ex:unknownB .
+
+ex:vl10Outlet a owl:Thing,
+        i:ConnectionPoint,
+        i:OutputArea ;
+    owl:sameAs ex:vl10Outlet .
+
+i:expectsState a owl:ObjectProperty ;
+    rdfs:label "expects state"@en ;
+    rdfs:comment "Expected effect of an action, conditional on success."@en ;
+    rdfs:domain _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range owl:Thing,
+        i:StateAssertion ;
+    rdfs:subPropertyOf i:expectsState ;
+    owl:equivalentProperty i:expectsState ;
+    owl:propertyChainAxiom _:n6cc0c5f57d624a9fb889319ca154b16ab1 ;
+    owl:sameAs i:expectsState .
+
+i:fromPoint a owl:ObjectProperty ;
+    rdfs:label "from point"@en ;
+    rdfs:comment "Source interface of the connection."@en ;
+    rdfs:domain owl:Thing,
+        i:Connection ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:range owl:Thing,
+        i:ConnectionPoint ;
+    rdfs:subPropertyOf i:fromPoint ;
+    owl:equivalentProperty i:fromPoint ;
+    owl:sameAs i:fromPoint .
+
+i:hasLeg a owl:ObjectProperty ;
+    rdfs:label "has leg"@en ;
+    rdfs:comment "Ordered segment of an itinerary."@en ;
+    rdfs:domain owl:Thing,
+        i:Itinerary ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/itineraries> ;
+    rdfs:range _:n691ea62f35844be7ab7c159409aafed5b1,
+        _:n691ea62f35844be7ab7c159409aafed5b2,
+        owl:Thing,
+        i:Leg ;
+    rdfs:subPropertyOf i:hasLeg ;
+    owl:equivalentProperty i:hasLeg ;
+    owl:sameAs i:hasLeg .
+
+i:hasPoint a owl:ObjectProperty ;
+    rdfs:label "has connection point"@en ;
+    rdfs:comment "An interface of a device."@en ;
+    rdfs:domain owl:Thing,
+        i:Device ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:range owl:Thing,
+        i:ConnectionPoint ;
+    rdfs:subPropertyOf i:hasPoint ;
+    owl:equivalentProperty i:hasPoint ;
+    owl:sameAs i:hasPoint .
+
+i:hasVisit a owl:ObjectProperty ;
+    rdfs:label "has visit"@en ;
+    rdfs:comment "Actual visit belonging to a movement."@en ;
+    rdfs:domain _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event,
+        i:Movement ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range _:n6cc0c5f57d624a9fb889319ca154b16ab6,
+        owl:Thing,
+        i:Event,
+        i:Visit ;
+    rdfs:subPropertyOf i:hasVisit ;
+    owl:equivalentProperty i:hasVisit ;
+    owl:sameAs i:hasVisit .
+
+i:installedAt a owl:ObjectProperty ;
+    rdfs:label "installed at"@en ;
+    rdfs:comment "Static installation location; not the changing position of a mobile robot."@en ;
+    rdfs:domain owl:Thing,
+        i:Device ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:range owl:Thing,
+        i:Place ;
+    rdfs:subPropertyOf i:installedAt ;
+    owl:equivalentProperty i:installedAt ;
+    owl:sameAs i:installedAt .
+
+i:leavesPayloadAt a owl:ObjectProperty ;
+    rdfs:label "leaves payload at"@en ;
+    rdfs:comment "Location of the payload just after a completed move or a valid release."@en ;
+    rdfs:domain _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range owl:Thing,
+        i:Place ;
+    rdfs:subPropertyOf i:leavesPayloadAt ;
+    owl:equivalentProperty i:leavesPayloadAt ;
+    owl:sameAs i:leavesPayloadAt .
+
+i:legIndex a owl:DatatypeProperty ;
+    rdfs:label "leg index"@en ;
+    rdfs:comment "One-based leg order within an itinerary."@en ;
+    rdfs:domain _:n691ea62f35844be7ab7c159409aafed5b1,
+        _:n691ea62f35844be7ab7c159409aafed5b2,
+        owl:Thing,
+        i:Leg ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/itineraries> ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:subPropertyOf i:legIndex ;
+    owl:equivalentProperty i:legIndex ;
+    owl:sameAs i:legIndex .
+
+i:occursAt a owl:ObjectProperty ;
+    rdfs:label "occurs at"@en ;
+    rdfs:comment "Instant of a punctual event."@en ;
+    rdfs:domain owl:Thing,
+        i:Event ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range owl:Thing,
+        i:Instant,
+        i:TemporalEntity ;
+    rdfs:subPropertyOf i:occursAt ;
+    owl:equivalentProperty i:occursAt ;
+    owl:sameAs i:occursAt .
+
+i:occursDuring a owl:ObjectProperty ;
+    rdfs:label "occurs during"@en ;
+    rdfs:comment "Interval bounding an event."@en ;
+    rdfs:domain owl:Thing,
+        i:Event ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:subPropertyOf i:occursDuring ;
+    owl:equivalentProperty i:occursDuring ;
+    owl:sameAs i:occursDuring .
+
+i:ofEntity a owl:ObjectProperty ;
+    rdfs:label "of entity"@en ;
+    rdfs:comment "Device described by a state assertion."@en ;
+    rdfs:domain owl:Thing,
+        i:StateAssertion ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range owl:Thing,
+        i:Device ;
+    rdfs:subPropertyOf i:ofEntity ;
+    owl:equivalentProperty i:ofEntity ;
+    owl:sameAs i:ofEntity .
+
+i:payload a owl:ObjectProperty ;
+    rdfs:label "payload"@en ;
+    rdfs:comment "Object involved in the occurrence."@en ;
+    rdfs:domain owl:Thing,
+        i:Event ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range owl:Thing,
+        i:Payload ;
+    rdfs:subPropertyOf i:payload ;
+    owl:equivalentProperty i:payload ;
+    owl:sameAs i:payload .
+
+i:potentialConflictWith a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "potential conflict with"@en ;
+    rdfs:comment "Different agents may occupy a common region at overlapping times. This is not a proved physical collision."@en ;
+    rdfs:domain owl:Thing,
+        i:Itinerary ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/itineraries> ;
+    rdfs:range owl:Thing,
+        i:Itinerary ;
+    rdfs:subPropertyOf i:crosses,
+        i:potentialConflictWith ;
+    owl:equivalentProperty i:potentialConflictWith ;
+    owl:sameAs i:potentialConflictWith .
+
+i:releasesPick a owl:ObjectProperty ;
+    rdfs:label "releases pick"@en ;
+    rdfs:comment "Earlier pick of this payload by the actor of the release."@en ;
+    rdfs:domain _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event,
+        i:Release,
+        i:Transfer ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event,
+        i:Pick,
+        i:Transfer ;
+    rdfs:subPropertyOf i:releasesPick ;
+    owl:equivalentProperty i:releasesPick ;
+    owl:sameAs i:releasesPick .
+
+i:requiresState a owl:ObjectProperty ;
+    rdfs:label "requires state"@en ;
+    rdfs:comment "Required condition of an action, not proof that it holds."@en ;
+    rdfs:domain _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range owl:Thing,
+        i:StateAssertion ;
+    rdfs:subPropertyOf i:requiresState ;
+    owl:equivalentProperty i:requiresState ;
+    owl:propertyChainAxiom _:n6cc0c5f57d624a9fb889319ca154b16ab3 ;
+    owl:sameAs i:requiresState .
+
+i:startsAt a owl:ObjectProperty ;
+    rdfs:label "starts at"@en ;
+    rdfs:comment "Location of the first observed visit of this movement."@en ;
+    rdfs:domain _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event,
+        i:Movement ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range owl:Thing,
+        i:Place ;
+    rdfs:subPropertyOf i:startsAt ;
+    owl:equivalentProperty i:startsAt ;
+    owl:sameAs i:startsAt .
+
+i:stateName a owl:DatatypeProperty ;
+    rdfs:label "state name"@en ;
+    rdfs:comment "State value, such as loaded or empty."@en ;
+    rdfs:domain owl:Thing,
+        i:StateAssertion ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf i:stateName ;
+    owl:equivalentProperty i:stateName ;
+    owl:sameAs i:stateName .
+
+i:succeeded a owl:DatatypeProperty ;
+    rdfs:label "succeeded"@en ;
+    rdfs:comment "Explicit execution outcome; absence is not success."@en ;
+    rdfs:domain _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range xsd:boolean ;
+    rdfs:subPropertyOf i:succeeded ;
+    owl:equivalentProperty i:succeeded ;
+    owl:sameAs i:succeeded .
+
+i:timeValue a owl:DatatypeProperty ;
+    rdfs:label "time value"@en ;
+    rdfs:comment "Timestamp of a punctual entity."@en ;
+    rdfs:domain owl:Thing,
+        i:Instant,
+        i:TemporalEntity ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf i:timeValue ;
+    owl:equivalentProperty i:timeValue ;
+    owl:sameAs i:timeValue .
+
+i:toPoint a owl:ObjectProperty ;
+    rdfs:label "to point"@en ;
+    rdfs:comment "Destination interface of the connection."@en ;
+    rdfs:domain owl:Thing,
+        i:Connection ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:range owl:Thing,
+        i:ConnectionPoint ;
+    rdfs:subPropertyOf i:toPoint ;
+    owl:equivalentProperty i:toPoint ;
+    owl:sameAs i:toPoint .
+
+i:usesItinerary a owl:ObjectProperty ;
+    rdfs:label "uses itinerary"@en ;
+    rdfs:comment "Route associated with a movement; observations remain separate."@en ;
+    rdfs:domain _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event,
+        i:Movement ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/itineraries> ;
+    rdfs:range owl:Thing,
+        i:Itinerary ;
+    rdfs:subPropertyOf i:usesItinerary ;
+    owl:equivalentProperty i:usesItinerary ;
+    owl:sameAs i:usesItinerary .
+
+i:visitIndex a owl:DatatypeProperty ;
+    rdfs:label "visit index"@en ;
+    rdfs:comment "One-based order of visits within one movement."@en ;
+    rdfs:domain _:n6cc0c5f57d624a9fb889319ca154b16ab6,
+        owl:Thing,
+        i:Event,
+        i:Visit ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:subPropertyOf i:visitIndex ;
+    owl:equivalentProperty i:visitIndex ;
+    owl:sameAs i:visitIndex .
+
+<https://yggdrasil.interactions.ics.unisg.ch/environments/61/workspaces/102/artifacts/leubot1> a owl:Thing,
+        i:Device ;
+    owl:sameAs <https://yggdrasil.interactions.ics.unisg.ch/environments/61/workspaces/102/artifacts/leubot1> .
+
+false a rdfs:Datatype,
+        xsd:boolean ;
+    owl:sameAs false .
+
+"2026-11-16T10:01:00+00:00"^^xsd:dateTime a rdfs:Datatype,
+        xsd:dateTime ;
+    owl:sameAs "2026-11-16T10:01:00+00:00"^^xsd:dateTime .
+
+i:atPlace a owl:ObjectProperty ;
+    rdfs:label "at place"@en ;
+    rdfs:comment "Region in which this occurrence takes place."@en ;
+    rdfs:domain owl:Thing,
+        i:Event ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range owl:Thing,
+        i:Place ;
+    rdfs:subPropertyOf i:atPlace ;
+    owl:equivalentProperty i:atPlace ;
+    owl:sameAs i:atPlace .
+
+i:crosses a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "spatially crosses"@en ;
+    rdfs:comment "The plans share or have intersecting route regions."@en ;
+    rdfs:domain owl:Thing,
+        i:Itinerary ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/itineraries> ;
+    rdfs:range owl:Thing,
+        i:Itinerary ;
+    rdfs:subPropertyOf i:crosses ;
+    owl:equivalentProperty i:crosses ;
+    owl:sameAs i:crosses .
+
+ex:empty a owl:Thing,
+        i:StateAssertion ;
+    owl:sameAs ex:empty ;
+    i:ofEntity ex:robot1 ;
+    i:stateName "empty" .
+
+ex:routeLater a owl:Thing,
+        i:Itinerary ;
+    owl:sameAs ex:routeLater ;
+    i:assignedTo ex:robot2 ;
+    i:crosses ex:routeA,
+        ex:routeB,
+        ex:routeTouch ;
+    i:hasLeg ex:legLater .
+
+ex:routeTouch a owl:Thing,
+        i:Itinerary ;
+    owl:sameAs ex:routeTouch ;
+    i:assignedTo ex:robot2 ;
+    i:crosses ex:routeA,
+        ex:routeB,
+        ex:routeLater ;
+    i:hasLeg ex:legTouch .
+
+i:hasActor a owl:ObjectProperty ;
+    rdfs:label "has actor"@en ;
+    rdfs:comment "Actor responsible for an action."@en ;
+    rdfs:domain _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range owl:Thing,
+        i:Agent ;
+    rdfs:subPropertyOf i:hasActor ;
+    owl:equivalentProperty i:hasActor ;
+    owl:sameAs i:hasActor .
+
+i:legInterval a owl:ObjectProperty ;
+    rdfs:label "leg interval"@en ;
+    rdfs:comment "Planned occupancy interval of a leg."@en ;
+    rdfs:domain _:n691ea62f35844be7ab7c159409aafed5b1,
+        _:n691ea62f35844be7ab7c159409aafed5b2,
+        owl:Thing,
+        i:Leg ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/itineraries> ;
+    rdfs:range owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:subPropertyOf i:legInterval ;
+    owl:equivalentProperty i:legInterval ;
+    owl:sameAs i:legInterval .
+
+i:placedTool a owl:ObjectProperty ;
+    rdfs:label "placed tool"@en ;
+    rdfs:comment "Tool concerned by an availability observation."@en ;
+    rdfs:domain _:n6cc0c5f57d624a9fb889319ca154b16ab5,
+        owl:Thing,
+        i:Event,
+        i:ToolPlacement ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:range owl:Thing,
+        i:Device,
+        i:Tool ;
+    rdfs:subPropertyOf i:placedTool ;
+    owl:equivalentProperty i:placedTool ;
+    owl:sameAs i:placedTool .
+
+i:requires a owl:ObjectProperty ;
+    rdfs:label "requires"@en ;
+    rdfs:comment "Condition specified by a function; not assumed to hold."@en ;
+    rdfs:domain owl:Thing,
+        i:Function ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/functions> ;
+    rdfs:range owl:Thing,
+        i:StateAssertion ;
+    rdfs:subPropertyOf i:requires ;
+    owl:equivalentProperty i:requires ;
+    owl:sameAs i:requires .
+
+i:traverses a owl:ObjectProperty ;
+    rdfs:label "traverses"@en ;
+    rdfs:comment "Occupied spatial region of a leg."@en ;
+    rdfs:domain _:n691ea62f35844be7ab7c159409aafed5b1,
+        _:n691ea62f35844be7ab7c159409aafed5b2,
+        owl:Thing,
+        i:Leg ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/itineraries> ;
+    rdfs:range owl:Thing,
+        i:Place ;
+    rdfs:subPropertyOf i:traverses ;
+    owl:equivalentProperty i:traverses ;
+    owl:sameAs i:traverses .
+
+i:yields a owl:ObjectProperty ;
+    rdfs:label "yields"@en ;
+    rdfs:comment "Expected state on successful execution; failure does not establish it."@en ;
+    rdfs:domain owl:Thing,
+        i:Function ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/functions> ;
+    rdfs:range owl:Thing,
+        i:StateAssertion ;
+    rdfs:subPropertyOf i:yields ;
+    owl:equivalentProperty i:yields ;
+    owl:sameAs i:yields .
+
+"2026-11-16T10:03:00+00:00"^^xsd:dateTime a rdfs:Datatype,
+        xsd:dateTime ;
+    owl:sameAs "2026-11-16T10:03:00+00:00"^^xsd:dateTime .
+
+xsd:boolean a rdfs:Datatype ;
+    owl:disjointWith xsd:dateTime,
+        xsd:decimal,
+        xsd:string ;
+    owl:sameAs xsd:boolean .
+
+xsd:integer a rdfs:Datatype ;
+    owl:sameAs xsd:integer .
+
+xsd:nonNegativeInteger a rdfs:Datatype ;
+    owl:sameAs xsd:nonNegativeInteger .
+
+<https://ci.mines-stetienne.fr/kg/cup-provider#this> a owl:Thing,
+        i:Device ;
+    owl:sameAs <https://ci.mines-stetienne.fr/kg/cup-provider#this> .
+
+<https://ci.mines-stetienne.fr/kg/dairy-product-provider#this> a owl:Thing,
+        i:Device ;
+    owl:sameAs <https://ci.mines-stetienne.fr/kg/dairy-product-provider#this> .
+
+<https://ci.mines-stetienne.fr/kg/itmfactory/bosch-apas#this> a _:n8cdf2c6b0e5f474ea3e01ff41dfedf23b3,
+        owl:Thing,
+        i:Device,
+        i:Machine ;
+    owl:sameAs <https://ci.mines-stetienne.fr/kg/itmfactory/bosch-apas#this> ;
+    i:offersFunction ex:carry .
+
+i:InputArea a owl:Class ;
+    rdfs:label "Input area"@en ;
+    rdfs:comment "Interface accepting material."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:subClassOf owl:Thing,
+        i:ConnectionPoint,
+        i:InputArea ;
+    owl:equivalentClass i:InputArea ;
+    owl:sameAs i:InputArea .
+
+i:ManufacturingFunction a owl:Class ;
+    rdfs:label "Manufacturing function"@en ;
+    rdfs:comment "Capability to transform a workpiece."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/functions> ;
+    rdfs:subClassOf owl:Thing,
+        i:Function,
+        i:ManufacturingFunction ;
+    owl:equivalentClass i:ManufacturingFunction ;
+    owl:sameAs i:ManufacturingFunction .
+
+i:OutputArea a owl:Class ;
+    rdfs:label "Output area"@en ;
+    rdfs:comment "Interface delivering material."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:subClassOf owl:Thing,
+        i:ConnectionPoint,
+        i:OutputArea ;
+    owl:equivalentClass i:OutputArea ;
+    owl:sameAs i:OutputArea .
+
+i:PayloadPlacement a owl:Class ;
+    rdfs:label "Payload placement"@en ;
+    rdfs:comment "An observation of a payload at a place."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:subClassOf owl:Thing,
+        i:Event,
+        i:PayloadPlacement ;
+    owl:equivalentClass i:PayloadPlacement ;
+    owl:sameAs i:PayloadPlacement .
+
+i:ProductionLine a owl:Class ;
+    rdfs:label "Production line"@en ;
+    rdfs:comment "Composite industrial system."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:subClassOf owl:Thing,
+        i:Device,
+        i:ProductionLine ;
+    owl:equivalentClass i:ProductionLine ;
+    owl:sameAs i:ProductionLine .
+
+i:TransportFunction a owl:Class ;
+    rdfs:label "Transport function"@en ;
+    rdfs:comment "Capability to move an item."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/functions> ;
+    rdfs:subClassOf owl:Thing,
+        i:Function,
+        i:TransportFunction ;
+    owl:equivalentClass i:TransportFunction ;
+    owl:sameAs i:TransportFunction .
+
+i:Warehouse a owl:Class ;
+    rdfs:label "Warehouse"@en ;
+    rdfs:comment "Warehouse region."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:subClassOf owl:Thing,
+        i:Place,
+        i:Warehouse ;
+    owl:equivalentClass i:Warehouse ;
+    owl:sameAs i:Warehouse .
+
+i:Workshop a owl:Class ;
+    rdfs:label "Workshop"@en ;
+    rdfs:comment "Workshop region."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:subClassOf owl:Thing,
+        i:Place,
+        i:Workshop ;
+    owl:equivalentClass i:Workshop ;
+    owl:sameAs i:Workshop .
+
+i:adjacentTo a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "adjacent to"@en ;
+    rdfs:comment "Regions share a boundary but not their interiors."@en ;
+    rdfs:domain owl:Thing,
+        i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range owl:Thing,
+        i:Place ;
+    rdfs:subPropertyOf i:adjacentTo,
+        i:rccEC ;
+    owl:equivalentProperty i:adjacentTo,
+        i:rccEC ;
+    owl:sameAs i:adjacentTo .
+
+i:contains a owl:ObjectProperty ;
+    rdfs:label "contains"@en ;
+    rdfs:comment "Inverse of spatial partOf."@en ;
+    rdfs:domain owl:Thing,
+        i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range owl:Thing,
+        i:Place ;
+    rdfs:subPropertyOf i:contains ;
+    owl:equivalentProperty i:contains ;
+    owl:sameAs i:contains .
+
+ex:crate a owl:Thing,
+        i:Payload ;
+    owl:sameAs ex:crate .
+
+ex:loaded a owl:Thing,
+        i:StateAssertion ;
+    owl:sameAs ex:loaded ;
+    i:ofEntity ex:robot1 ;
+    i:stateName "loaded" .
+
+ex:routeB a owl:Thing,
+        i:Itinerary ;
+    owl:sameAs ex:routeB ;
+    i:assignedTo ex:robot2 ;
+    i:crosses ex:routeA,
+        ex:routeLater,
+        ex:routeTouch ;
+    i:hasLeg ex:legB ;
+    i:potentialConflictWith ex:routeA .
+
+ex:t0 a owl:Thing,
+        i:Instant,
+        i:TemporalEntity ;
+    owl:sameAs ex:t0 ;
+    i:timeValue "2026-11-16T10:00:00+00:00"^^xsd:dateTime .
+
+i:hasComponent a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "has component"@en ;
+    rdfs:comment "Equipment composition; includes indirect components."@en ;
+    rdfs:domain owl:Thing,
+        i:Device ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:range owl:Thing,
+        i:Device ;
+    rdfs:subPropertyOf i:hasComponent ;
+    owl:equivalentProperty i:hasComponent ;
+    owl:sameAs i:hasComponent .
+
+i:offersFunction a owl:ObjectProperty ;
+    rdfs:label "offers function"@en ;
+    rdfs:comment "Persistent capability offered by a device or its component."@en ;
+    rdfs:domain owl:Thing,
+        i:Device ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:range owl:Thing,
+        i:Function ;
+    rdfs:subPropertyOf i:offersFunction ;
+    owl:equivalentProperty i:offersFunction ;
+    owl:propertyChainAxiom _:n8cdf2c6b0e5f474ea3e01ff41dfedf23b1 ;
+    owl:sameAs i:offersFunction .
+
+i:partOf a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "part of"@en ;
+    rdfs:comment "Spatial containment, including indirect containment."@en ;
+    rdfs:domain owl:Thing,
+        i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range owl:Thing,
+        i:Place ;
+    rdfs:subPropertyOf i:partOf ;
+    owl:equivalentProperty i:partOf ;
+    owl:inverseOf i:contains ;
+    owl:sameAs i:partOf .
+
+i:rccPO a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "rccPO"@en ;
+    rdfs:comment "Interiors intersect and neither region contains the other."@en ;
+    rdfs:domain owl:Thing,
+        i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range owl:Thing,
+        i:Place ;
+    rdfs:subPropertyOf i:rccPO,
+        i:spatialIntersects ;
+    owl:equivalentProperty i:rccPO ;
+    owl:propertyChainAxiom _:naaef5edc50ed444c892f33594ab57535b1,
+        _:naaef5edc50ed444c892f33594ab57535b3 ;
+    owl:sameAs i:rccPO .
+
+i:realizesFunction a owl:ObjectProperty ;
+    rdfs:label "realizes function"@en ;
+    rdfs:comment "Action invocation of a persistent capability."@en ;
+    rdfs:domain _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/functions> ;
+    rdfs:range owl:Thing,
+        i:Function ;
+    rdfs:subPropertyOf i:realizesFunction ;
+    owl:equivalentProperty i:realizesFunction ;
+    owl:sameAs i:realizesFunction .
+
+i:spatialDisjoint a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "spatially disjoint"@en ;
+    rdfs:comment "Regions have no common points."@en ;
+    rdfs:domain owl:Thing,
+        i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range owl:Thing,
+        i:Place ;
+    rdfs:subPropertyOf i:rccDC,
+        i:spatialDisjoint ;
+    owl:equivalentProperty i:rccDC,
+        i:spatialDisjoint ;
+    owl:sameAs i:spatialDisjoint .
+
+true a rdfs:Datatype,
+        xsd:boolean ;
+    owl:sameAs true .
+
+"2026-11-16T10:00:00+00:00"^^xsd:dateTime a rdfs:Datatype,
+        xsd:dateTime ;
+    owl:sameAs "2026-11-16T10:00:00+00:00"^^xsd:dateTime .
+
+"2026-11-16T10:04:00+00:00"^^xsd:dateTime a rdfs:Datatype,
+        xsd:dateTime ;
+    owl:sameAs "2026-11-16T10:04:00+00:00"^^xsd:dateTime .
+
+xsd:positiveInteger a rdfs:Datatype ;
+    owl:sameAs xsd:positiveInteger .
+
+<https://ci.mines-stetienne.fr/kg/itmfactory/dx10#this> a _:n8cdf2c6b0e5f474ea3e01ff41dfedf23b3,
+        owl:Thing,
+        i:Device,
+        i:Machine ;
+    owl:sameAs <https://ci.mines-stetienne.fr/kg/itmfactory/dx10#this> ;
+    i:hasPoint ex:dx10Inlet ;
+    i:offersFunction ex:makeYoghurt .
+
+i:Pick a owl:Class ;
+    rdfs:label "Pick"@en ;
+    rdfs:comment "Successful or attempted collection of a payload."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:subClassOf _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event,
+        i:Pick,
+        i:Transfer ;
+    owl:equivalentClass i:Pick ;
+    owl:sameAs i:Pick .
+
+i:Robot a owl:Class ;
+    rdfs:label "Robot"@en ;
+    rdfs:comment "Machine able to act as an agent."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:subClassOf _:n8cdf2c6b0e5f474ea3e01ff41dfedf23b3,
+        owl:Thing,
+        i:Agent,
+        i:Device,
+        i:Machine,
+        i:Robot ;
+    owl:equivalentClass i:Robot ;
+    owl:sameAs i:Robot .
+
+ex:crossingExtension a owl:Thing,
+        i:Corridor,
+        i:Place ;
+    owl:sameAs ex:crossingExtension ;
+    i:rccPO ex:crossing,
+        ex:crossingAlias ;
+    i:spatialIntersects ex:crossing,
+        ex:crossingAlias,
+        ex:factory .
+
+ex:makeYoghurt a owl:Thing,
+        i:Function,
+        i:ManufacturingFunction ;
+    owl:sameAs ex:makeYoghurt .
+
+ex:robot2 a _:n8cdf2c6b0e5f474ea3e01ff41dfedf23b3,
+        owl:Thing,
+        i:Agent,
+        i:Device,
+        i:Machine,
+        i:Robot ;
+    owl:differentFrom ex:robot1 ;
+    owl:sameAs ex:robot2 ;
+    i:offersFunction ex:carry .
+
+ex:routeA a owl:Thing,
+        i:Itinerary ;
+    owl:sameAs ex:routeA ;
+    i:assignedTo ex:robot1 ;
+    i:crosses ex:routeB,
+        ex:routeLater,
+        ex:routeTouch ;
+    i:hasLeg ex:legA ;
+    i:potentialConflictWith ex:routeB .
+
+"1"^^xsd:nonNegativeInteger a rdfs:Datatype,
+        xsd:decimal,
+        xsd:integer,
+        xsd:nonNegativeInteger ;
+    owl:sameAs "1"^^xsd:nonNegativeInteger .
+
+xsd:decimal a rdfs:Datatype ;
+    owl:disjointWith xsd:string ;
+    owl:sameAs xsd:decimal .
+
+xsd:string a rdfs:Datatype ;
+    owl:sameAs xsd:string .
+
+owl:Ontology owl:sameAs owl:Ontology .
+
+owl:Restriction owl:sameAs owl:Restriction .
+
+<https://ci.mines-stetienne.fr/kg/itmfactory/vl10#this> a _:n8cdf2c6b0e5f474ea3e01ff41dfedf23b3,
+        owl:Thing,
+        i:Device,
+        i:Machine ;
+    owl:sameAs <https://ci.mines-stetienne.fr/kg/itmfactory/vl10#this> ;
+    i:directlyFeeds <https://ci.mines-stetienne.fr/kg/itmfactory/dx10#this> ;
+    i:hasPoint ex:vl10Outlet ;
+    i:installedAt ex:workshop ;
+    i:offersFunction ex:makeYoghurt .
+
+<https://ci.mines-stetienne.fr/kg/itmfactory/xy10#this> a _:n8cdf2c6b0e5f474ea3e01ff41dfedf23b3,
+        owl:Thing,
+        i:Device,
+        i:Machine ;
+    owl:sameAs <https://ci.mines-stetienne.fr/kg/itmfactory/xy10#this> ;
+    i:offersFunction ex:makeYoghurt .
+
+i:Connection a owl:Class ;
+    rdfs:label "Connection"@en ;
+    rdfs:comment "Directed physical connection between two interfaces."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:subClassOf owl:Thing,
+        i:Connection ;
+    owl:equivalentClass i:Connection ;
+    owl:sameAs i:Connection .
+
+i:Corridor a owl:Class ;
+    rdfs:label "Corridor"@en ;
+    rdfs:comment "Corridor region."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:subClassOf owl:Thing,
+        i:Corridor,
+        i:Place ;
+    owl:equivalentClass i:Corridor ;
+    owl:sameAs i:Corridor .
+
+i:Payload a owl:Class ;
+    rdfs:label "Payload"@en ;
+    rdfs:comment "Movable object that a robot can carry."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:subClassOf owl:Thing,
+        i:Payload ;
+    owl:equivalentClass i:Payload ;
+    owl:sameAs i:Payload .
+
+i:Release a owl:Class ;
+    rdfs:label "Release"@en ;
+    rdfs:comment "Successful or attempted deposit of a payload."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:subClassOf _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event,
+        i:Release,
+        i:Transfer ;
+    owl:equivalentClass i:Release ;
+    owl:sameAs i:Release .
+
+ex:rackBay a owl:Thing,
+        i:Place ;
+    owl:sameAs ex:rackBay ;
+    i:partOf ex:factory,
+        ex:rack ;
+    i:rccNTPP ex:rack ;
+    i:spatialIntersects ex:factory,
+        ex:rack .
+
+<https://example.org/industrial/ontology/functions> a owl:Ontology ;
+    rdfs:label "Functions"@en ;
+    owl:sameAs <https://example.org/industrial/ontology/functions> ;
+    owl:versionInfo "1.0.0" .
+
+"1.0.0" owl:sameAs "1.0.0" .
+
+i:Instant a owl:Class ;
+    rdfs:label "Instant"@en ;
+    rdfs:comment "Punctual temporal entity."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:subClassOf owl:Thing,
+        i:Instant,
+        i:TemporalEntity ;
+    owl:disjointWith i:Interval ;
+    owl:equivalentClass i:Instant ;
+    owl:sameAs i:Instant .
+
+i:Tool a owl:Class ;
+    rdfs:label "Tool"@en ;
+    rdfs:comment "Equipment that can be used to perform a task."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:subClassOf owl:Thing,
+        i:Device,
+        i:Tool ;
+    owl:equivalentClass i:Tool ;
+    owl:sameAs i:Tool .
+
+i:ToolPlacement a owl:Class ;
+    rdfs:label "Tool placement"@en ;
+    rdfs:comment "Time-scoped tool location and explicitly reported availability."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:subClassOf _:n6cc0c5f57d624a9fb889319ca154b16ab5,
+        owl:Thing,
+        i:Event,
+        i:ToolPlacement ;
+    owl:equivalentClass i:ToolPlacement ;
+    owl:sameAs i:ToolPlacement .
+
+ex:carry a owl:Thing,
+        i:Function,
+        i:TransportFunction ;
+    owl:sameAs ex:carry ;
+    i:requires ex:empty ;
+    i:yields ex:loaded .
+
+i:rccTPP a owl:ObjectProperty ;
+    rdfs:label "rccTPP"@en ;
+    rdfs:comment "Proper part meeting the outer boundary."@en ;
+    rdfs:domain owl:Thing,
+        i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range owl:Thing,
+        i:Place ;
+    rdfs:subPropertyOf i:partOf,
+        i:rccTPP,
+        i:spatialIntersects ;
+    owl:equivalentProperty i:rccTPP ;
+    owl:inverseOf i:rccTPPI ;
+    owl:propertyChainAxiom _:naaef5edc50ed444c892f33594ab57535b11,
+        _:naaef5edc50ed444c892f33594ab57535b9 ;
+    owl:sameAs i:rccTPP .
+
+"1"^^xsd:positiveInteger a rdfs:Datatype,
+        xsd:decimal,
+        xsd:integer,
+        xsd:nonNegativeInteger,
+        xsd:positiveInteger ;
+    owl:sameAs "1"^^xsd:positiveInteger .
+
+owl:DatatypeProperty owl:sameAs owl:DatatypeProperty .
+
+ex:sideLane a owl:Thing,
+        i:Corridor,
+        i:Place ;
+    owl:sameAs ex:sideLane ;
+    i:partOf ex:factory ;
+    i:rccDC ex:crossing,
+        ex:crossingAlias,
+        ex:crossingPatch ;
+    i:spatialDisjoint ex:crossing,
+        ex:crossingAlias,
+        ex:crossingPatch .
+
+i:rccEC a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "rccEC"@en ;
+    rdfs:comment "Regions touch at their boundaries while their interiors are disjoint."@en ;
+    rdfs:domain owl:Thing,
+        i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range owl:Thing,
+        i:Place ;
+    rdfs:subPropertyOf i:adjacentTo,
+        i:rccEC ;
+    owl:equivalentProperty i:adjacentTo,
+        i:rccEC ;
+    owl:propertyChainAxiom _:naaef5edc50ed444c892f33594ab57535b5,
+        _:naaef5edc50ed444c892f33594ab57535b7 ;
+    owl:sameAs i:rccEC .
+
+i:rccNTPP a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "rccNTPP"@en ;
+    rdfs:comment "Proper part strictly inside the outer boundary."@en ;
+    rdfs:domain owl:Thing,
+        i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range owl:Thing,
+        i:Place ;
+    rdfs:subPropertyOf i:partOf,
+        i:rccNTPP,
+        i:spatialIntersects ;
+    owl:equivalentProperty i:rccNTPP ;
+    owl:inverseOf i:rccNTPPI ;
+    owl:propertyChainAxiom _:naaef5edc50ed444c892f33594ab57535b13,
+        _:naaef5edc50ed444c892f33594ab57535b15,
+        _:naaef5edc50ed444c892f33594ab57535b17,
+        _:naaef5edc50ed444c892f33594ab57535b19 ;
+    owl:sameAs i:rccNTPP .
+
+i:rccTPPI a owl:ObjectProperty ;
+    rdfs:label "rccTPPI"@en ;
+    rdfs:comment "Contains a proper part meeting its boundary."@en ;
+    rdfs:domain owl:Thing,
+        i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range owl:Thing,
+        i:Place ;
+    rdfs:subPropertyOf i:rccTPPI,
+        i:spatialIntersects ;
+    owl:equivalentProperty i:rccTPPI ;
+    owl:propertyChainAxiom _:naaef5edc50ed444c892f33594ab57535b21,
+        _:naaef5edc50ed444c892f33594ab57535b23 ;
+    owl:sameAs i:rccTPPI .
+
+owl:AnnotationProperty owl:sameAs owl:AnnotationProperty .
+
+i:Agent a owl:Class ;
+    rdfs:label "Agent"@en ;
+    rdfs:comment "Entity capable of acting; does not imply a human identity."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:subClassOf owl:Thing,
+        i:Agent ;
+    owl:equivalentClass i:Agent ;
+    owl:sameAs i:Agent .
+
+i:Visit a owl:Class ;
+    rdfs:label "Visit"@en ;
+    rdfs:comment "Actual occupation of a place during a movement."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:subClassOf _:n6cc0c5f57d624a9fb889319ca154b16ab6,
+        owl:Thing,
+        i:Event,
+        i:Visit ;
+    owl:equivalentClass i:Visit ;
+    owl:sameAs i:Visit .
+
+ex:robot1 a _:n8cdf2c6b0e5f474ea3e01ff41dfedf23b3,
+        owl:Thing,
+        i:Agent,
+        i:Device,
+        i:Machine,
+        i:Robot ;
+    owl:sameAs ex:robot1 ;
+    i:offersFunction ex:carry .
+
+i:rccNTPPI a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "rccNTPPI"@en ;
+    rdfs:comment "Contains a proper part strictly in its interior."@en ;
+    rdfs:domain owl:Thing,
+        i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range owl:Thing,
+        i:Place ;
+    rdfs:subPropertyOf i:rccNTPPI,
+        i:spatialIntersects ;
+    owl:equivalentProperty i:rccNTPPI ;
+    owl:propertyChainAxiom _:naaef5edc50ed444c892f33594ab57535b41,
+        _:naaef5edc50ed444c892f33594ab57535b43,
+        _:naaef5edc50ed444c892f33594ab57535b45,
+        _:naaef5edc50ed444c892f33594ab57535b47 ;
+    owl:sameAs i:rccNTPPI .
+
+i:spatialIntersects a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "spatially intersects"@en ;
+    rdfs:comment "Regions have overlapping interiors; this groups several RCC8 base relations."@en ;
+    rdfs:domain owl:Thing,
+        i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range owl:Thing,
+        i:Place ;
+    rdfs:subPropertyOf i:spatialIntersects ;
+    owl:equivalentProperty i:spatialIntersects ;
+    owl:propertyChainAxiom _:naaef5edc50ed444c892f33594ab57535b49 ;
+    owl:sameAs i:spatialIntersects .
+
+i:ConnectionPoint a owl:Class ;
+    rdfs:label "Connection point"@en ;
+    rdfs:comment "Interface belonging to a device."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:subClassOf owl:Thing,
+        i:ConnectionPoint ;
+    owl:equivalentClass i:ConnectionPoint ;
+    owl:sameAs i:ConnectionPoint .
+
+i:Movement a owl:Class ;
+    rdfs:label "Movement"@en ;
+    rdfs:comment "Action with actual visits and optionally a planned itinerary."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:subClassOf _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event,
+        i:Movement ;
+    owl:equivalentClass i:Movement ;
+    owl:sameAs i:Movement .
+
+ex:crossingPatch a owl:Thing,
+        i:Place ;
+    owl:sameAs ex:crossingPatch ;
+    i:partOf ex:crossing,
+        ex:crossingAlias,
+        ex:factory ;
+    i:rccDC ex:sideLane ;
+    i:rccTPP ex:crossing,
+        ex:crossingAlias ;
+    i:spatialDisjoint ex:sideLane ;
+    i:spatialIntersects ex:crossing,
+        ex:crossingAlias,
+        ex:factory .
+
+<https://example.org/industrial/ontology/itineraries> a owl:Ontology ;
+    rdfs:label "Itineraries"@en ;
+    owl:sameAs <https://example.org/industrial/ontology/itineraries> ;
+    owl:versionInfo "1.0.0" .
+
+i:overlaps a owl:ObjectProperty ;
+    rdfs:label "overlaps"@en ;
+    rdfs:comment "Allen overlap: a.begin < b.begin < a.end < b.end."@en ;
+    rdfs:domain owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:subPropertyOf i:overlaps,
+        i:timeIntersects ;
+    owl:equivalentProperty i:overlaps ;
+    owl:inverseOf i:overlappedBy ;
+    owl:propertyChainAxiom _:n32ec2fa217d44ab29513d041a641c8ceb1,
+        _:n32ec2fa217d44ab29513d041a641c8ceb3,
+        _:n32ec2fa217d44ab29513d041a641c8ceb5,
+        _:n32ec2fa217d44ab29513d041a641c8ceb7,
+        _:n32ec2fa217d44ab29513d041a641c8ceb9 ;
+    owl:sameAs i:overlaps .
+
+i:rccDC a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "rccDC"@en ;
+    rdfs:comment "Disconnected regions, with no common point."@en ;
+    rdfs:domain owl:Thing,
+        i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range owl:Thing,
+        i:Place ;
+    rdfs:subPropertyOf i:rccDC,
+        i:spatialDisjoint ;
+    owl:equivalentProperty i:rccDC,
+        i:spatialDisjoint ;
+    owl:propertyChainAxiom _:naaef5edc50ed444c892f33594ab57535b25,
+        _:naaef5edc50ed444c892f33594ab57535b27,
+        _:naaef5edc50ed444c892f33594ab57535b29,
+        _:naaef5edc50ed444c892f33594ab57535b31,
+        _:naaef5edc50ed444c892f33594ab57535b33,
+        _:naaef5edc50ed444c892f33594ab57535b35,
+        _:naaef5edc50ed444c892f33594ab57535b37,
+        _:naaef5edc50ed444c892f33594ab57535b39 ;
+    owl:sameAs i:rccDC .
+
+owl:SymmetricProperty owl:sameAs owl:SymmetricProperty .
+
+ex:preflightTime a owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    owl:sameAs ex:preflightTime ;
+    i:before ex:aTime,
+        ex:bTime,
+        ex:firstVisitTime,
+        ex:lastVisitTime,
+        ex:later,
+        ex:move1Time,
+        ex:touchTime,
+        ex:window ;
+    i:begin "2026-11-16T09:55:00+00:00"^^xsd:dateTime ;
+    i:end "2026-11-16T09:59:00+00:00"^^xsd:dateTime ;
+    i:equalTime ex:preflightTime ;
+    i:timeIntersects ex:preflightTime .
+
+i:overlappedBy a owl:ObjectProperty ;
+    rdfs:label "overlappedBy"@en ;
+    rdfs:comment "Overlaps the end of the other."@en ;
+    rdfs:domain owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:subPropertyOf i:overlappedBy,
+        i:timeIntersects ;
+    owl:equivalentProperty i:overlappedBy ;
+    owl:propertyChainAxiom _:n32ec2fa217d44ab29513d041a641c8ceb11,
+        _:n32ec2fa217d44ab29513d041a641c8ceb13,
+        _:n32ec2fa217d44ab29513d041a641c8ceb15,
+        _:n32ec2fa217d44ab29513d041a641c8ceb17,
+        _:n32ec2fa217d44ab29513d041a641c8ceb19 ;
+    owl:sameAs i:overlappedBy .
+
+i:timeIntersects a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "temporally intersects"@en ;
+    rdfs:comment "Non-empty overlap of half-open intervals; touching endpoints alone do not overlap."@en ;
+    rdfs:domain owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:subPropertyOf i:timeIntersects ;
+    owl:equivalentProperty i:timeIntersects ;
+    owl:sameAs i:timeIntersects .
+
+i:Function a owl:Class ;
+    rdfs:label "Function"@en ;
+    rdfs:comment "Persistent capability; distinct from a dated execution event."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/functions> ;
+    rdfs:subClassOf owl:Thing,
+        i:Function ;
+    owl:disjointWith i:Event ;
+    owl:equivalentClass i:Function ;
+    owl:sameAs i:Function .
+
+i:Leg a owl:Class ;
+    rdfs:label "Leg"@en ;
+    rdfs:comment "Planned occupation of a route segment during an interval."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/itineraries> ;
+    rdfs:subClassOf _:n691ea62f35844be7ab7c159409aafed5b1,
+        _:n691ea62f35844be7ab7c159409aafed5b2,
+        owl:Thing,
+        i:Leg ;
+    owl:equivalentClass i:Leg ;
+    owl:sameAs i:Leg .
+
+i:Machine a owl:Class ;
+    rdfs:label "Machine"@en ;
+    rdfs:comment "Device that offers a persistent function."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:subClassOf _:n8cdf2c6b0e5f474ea3e01ff41dfedf23b3,
+        owl:Thing,
+        i:Device,
+        i:Machine ;
+    owl:equivalentClass i:Machine ;
+    owl:sameAs i:Machine .
+
+i:StateAssertion a owl:Class ;
+    rdfs:label "State assertion"@en ;
+    rdfs:comment "Contextual state description; never a timeless fact about a moving object."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:subClassOf owl:Thing,
+        i:StateAssertion ;
+    owl:equivalentClass i:StateAssertion ;
+    owl:sameAs i:StateAssertion .
+
+i:Transfer a owl:Class ;
+    rdfs:label "Transfer"@en ;
+    rdfs:comment "Loading or unloading action."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:subClassOf _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event,
+        i:Transfer ;
+    owl:equivalentClass i:Transfer ;
+    owl:sameAs i:Transfer .
+
+i:during a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "during"@en ;
+    rdfs:comment "Strict interval inclusion: b.begin < a.begin and a.end < b.end."@en ;
+    rdfs:domain owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:subPropertyOf i:during,
+        i:timeIntersects ;
+    owl:equivalentProperty i:during ;
+    owl:inverseOf i:containsInterval ;
+    owl:propertyChainAxiom _:n32ec2fa217d44ab29513d041a641c8ceb21,
+        _:n32ec2fa217d44ab29513d041a641c8ceb23,
+        _:n32ec2fa217d44ab29513d041a641c8ceb25,
+        _:n32ec2fa217d44ab29513d041a641c8ceb27,
+        _:n32ec2fa217d44ab29513d041a641c8ceb29,
+        _:n32ec2fa217d44ab29513d041a641c8ceb31,
+        _:n32ec2fa217d44ab29513d041a641c8ceb33,
+        _:n32ec2fa217d44ab29513d041a641c8ceb35 ;
+    owl:sameAs i:during .
+
+ex:later a owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    owl:sameAs ex:later ;
+    i:after ex:aTime,
+        ex:bTime,
+        ex:firstVisitTime,
+        ex:lastVisitTime,
+        ex:move1Time,
+        ex:preflightTime,
+        ex:touchTime ;
+    i:begin "2026-11-16T10:05:00+00:00"^^xsd:dateTime ;
+    i:during ex:window ;
+    i:end "2026-11-16T10:06:00+00:00"^^xsd:dateTime ;
+    i:equalTime ex:later ;
+    i:timeIntersects ex:later,
+        ex:window .
+
+i:containsInterval a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "containsInterval"@en ;
+    rdfs:comment "Strictly contains the other interval."@en ;
+    rdfs:domain owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:subPropertyOf i:containsInterval,
+        i:timeIntersects ;
+    owl:equivalentProperty i:containsInterval ;
+    owl:propertyChainAxiom _:n32ec2fa217d44ab29513d041a641c8ceb37,
+        _:n32ec2fa217d44ab29513d041a641c8ceb39,
+        _:n32ec2fa217d44ab29513d041a641c8ceb41,
+        _:n32ec2fa217d44ab29513d041a641c8ceb43,
+        _:n32ec2fa217d44ab29513d041a641c8ceb45,
+        _:n32ec2fa217d44ab29513d041a641c8ceb47,
+        _:n32ec2fa217d44ab29513d041a641c8ceb49,
+        _:n32ec2fa217d44ab29513d041a641c8ceb51 ;
+    owl:sameAs i:containsInterval .
+
+ex:factory a owl:Thing,
+        i:Place ;
+    rdfs:label "Factory"@en ;
+    owl:sameAs ex:factory ;
+    i:contains ex:crossing,
+        ex:crossingPatch,
+        ex:rack,
+        ex:rackBay,
+        ex:sideLane,
+        ex:workshop ;
+    i:spatialIntersects ex:crossing,
+        ex:crossingAlias,
+        ex:crossingExtension,
+        ex:crossingPatch,
+        ex:factory,
+        ex:rack,
+        ex:rackBay .
+
+ex:firstVisitTime a owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    owl:sameAs ex:firstVisitTime ;
+    i:after ex:preflightTime ;
+    i:before ex:bTime,
+        ex:lastVisitTime,
+        ex:later,
+        ex:touchTime ;
+    i:begin "2026-11-16T10:00:00+00:00"^^xsd:dateTime ;
+    i:end "2026-11-16T10:01:00+00:00"^^xsd:dateTime ;
+    i:equalTime ex:firstVisitTime ;
+    i:meets ex:aTime ;
+    i:starts ex:move1Time,
+        ex:window ;
+    i:timeIntersects ex:firstVisitTime,
+        ex:move1Time,
+        ex:window .
+
+ex:workshop a owl:Thing,
+        i:Place,
+        i:Workshop ;
+    owl:sameAs ex:workshop ;
+    i:adjacentTo ex:crossing,
+        ex:crossingAlias ;
+    i:partOf ex:factory ;
+    i:rccEC ex:crossing,
+        ex:crossingAlias .
+
+owl:TransitiveProperty owl:sameAs owl:TransitiveProperty .
+
+ex:crossingAlias a owl:Thing,
+        i:Place ;
+    owl:sameAs ex:crossingAlias ;
+    i:adjacentTo ex:workshop ;
+    i:contains ex:crossingPatch ;
+    i:rccDC ex:sideLane ;
+    i:rccEC ex:workshop ;
+    i:rccEQ ex:crossing,
+        ex:crossingAlias ;
+    i:rccPO ex:crossingExtension ;
+    i:rccTPPI ex:crossingPatch ;
+    i:spatialDisjoint ex:sideLane ;
+    i:spatialIntersects ex:crossing,
+        ex:crossingAlias,
+        ex:crossingExtension,
+        ex:crossingPatch,
+        ex:factory .
+
+xsd:dateTime a rdfs:Datatype ;
+    owl:disjointWith xsd:decimal,
+        xsd:string ;
+    owl:sameAs xsd:dateTime .
+
+i:Itinerary a owl:Class ;
+    rdfs:label "Itinerary"@en ;
+    rdfs:comment "Planned route; it does not prove the robot actually visited its places."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/itineraries> ;
+    rdfs:subClassOf owl:Thing,
+        i:Itinerary ;
+    owl:equivalentClass i:Itinerary ;
+    owl:sameAs i:Itinerary .
+
+ex:lastVisitTime a owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    owl:sameAs ex:lastVisitTime ;
+    i:after ex:firstVisitTime,
+        ex:preflightTime ;
+    i:before ex:later ;
+    i:begin "2026-11-16T10:03:00+00:00"^^xsd:dateTime ;
+    i:during ex:window ;
+    i:end "2026-11-16T10:04:00+00:00"^^xsd:dateTime ;
+    i:equalTime ex:lastVisitTime,
+        ex:touchTime ;
+    i:finishes ex:bTime,
+        ex:move1Time ;
+    i:metBy ex:aTime ;
+    i:timeIntersects ex:bTime,
+        ex:lastVisitTime,
+        ex:move1Time,
+        ex:touchTime,
+        ex:window .
+
+ex:rack a owl:Thing,
+        i:Place,
+        i:Warehouse ;
+    owl:sameAs ex:rack ;
+    i:contains ex:rackBay ;
+    i:partOf ex:factory ;
+    i:rccNTPPI ex:rackBay ;
+    i:spatialIntersects ex:factory,
+        ex:rack,
+        ex:rackBay .
+
+ex:touchTime a owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    owl:sameAs ex:touchTime ;
+    i:after ex:firstVisitTime,
+        ex:preflightTime ;
+    i:before ex:later ;
+    i:begin "2026-11-16T10:03:00+00:00"^^xsd:dateTime ;
+    i:during ex:window ;
+    i:end "2026-11-16T10:04:00+00:00"^^xsd:dateTime ;
+    i:equalTime ex:lastVisitTime,
+        ex:touchTime ;
+    i:finishes ex:bTime,
+        ex:move1Time ;
+    i:metBy ex:aTime ;
+    i:timeIntersects ex:bTime,
+        ex:lastVisitTime,
+        ex:move1Time,
+        ex:touchTime,
+        ex:window .
+
+i:before a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "before"@en ;
+    rdfs:comment "Strict precedence: one interval ends before the other starts."@en ;
+    rdfs:domain owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:subPropertyOf i:before ;
+    owl:equivalentProperty i:before ;
+    owl:inverseOf i:after ;
+    owl:propertyChainAxiom _:n32ec2fa217d44ab29513d041a641c8ceb53,
+        _:n32ec2fa217d44ab29513d041a641c8ceb55,
+        _:n32ec2fa217d44ab29513d041a641c8ceb57,
+        _:n32ec2fa217d44ab29513d041a641c8ceb59,
+        _:n32ec2fa217d44ab29513d041a641c8ceb61,
+        _:n32ec2fa217d44ab29513d041a641c8ceb63,
+        _:n32ec2fa217d44ab29513d041a641c8ceb65,
+        _:n32ec2fa217d44ab29513d041a641c8ceb67,
+        _:n32ec2fa217d44ab29513d041a641c8ceb69,
+        _:n32ec2fa217d44ab29513d041a641c8ceb71,
+        _:n32ec2fa217d44ab29513d041a641c8ceb73,
+        _:n32ec2fa217d44ab29513d041a641c8ceb75,
+        _:n32ec2fa217d44ab29513d041a641c8ceb77,
+        _:n32ec2fa217d44ab29513d041a641c8ceb79,
+        _:n32ec2fa217d44ab29513d041a641c8ceb81,
+        _:n32ec2fa217d44ab29513d041a641c8ceb83,
+        _:n32ec2fa217d44ab29513d041a641c8ceb85,
+        _:n32ec2fa217d44ab29513d041a641c8ceb87,
+        _:n32ec2fa217d44ab29513d041a641c8ceb89,
+        _:n32ec2fa217d44ab29513d041a641c8ceb91,
+        _:n32ec2fa217d44ab29513d041a641c8ceb93 ;
+    owl:sameAs i:before .
+
+ex:aTime a owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    owl:sameAs ex:aTime ;
+    i:after ex:preflightTime ;
+    i:before ex:later ;
+    i:begin "2026-11-16T10:01:00+00:00"^^xsd:dateTime ;
+    i:during ex:move1Time,
+        ex:window ;
+    i:end "2026-11-16T10:03:00+00:00"^^xsd:dateTime ;
+    i:equalTime ex:aTime ;
+    i:meets ex:lastVisitTime,
+        ex:touchTime ;
+    i:metBy ex:firstVisitTime ;
+    i:overlaps ex:bTime ;
+    i:timeIntersects ex:aTime,
+        ex:bTime,
+        ex:move1Time,
+        ex:window .
+
+i:finishes a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "finishes"@en ;
+    rdfs:comment "Later start and same end."@en ;
+    rdfs:domain owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:subPropertyOf i:finishes,
+        i:timeIntersects ;
+    owl:equivalentProperty i:finishes ;
+    owl:inverseOf i:finishedBy ;
+    owl:propertyChainAxiom _:n32ec2fa217d44ab29513d041a641c8ceb95,
+        _:n32ec2fa217d44ab29513d041a641c8ceb97 ;
+    owl:sameAs i:finishes .
+
+i:rccEQ a owl:ObjectProperty,
+        owl:SymmetricProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "rccEQ"@en ;
+    rdfs:comment "Regions with identical spatial extent."@en ;
+    rdfs:domain owl:Thing,
+        i:Place ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:range owl:Thing,
+        i:Place ;
+    rdfs:subPropertyOf i:rccEQ,
+        i:spatialIntersects ;
+    owl:equivalentProperty i:rccEQ ;
+    owl:sameAs i:rccEQ .
+
+i:starts a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "starts"@en ;
+    rdfs:comment "Same start and earlier end."@en ;
+    rdfs:domain owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:subPropertyOf i:starts,
+        i:timeIntersects ;
+    owl:equivalentProperty i:starts ;
+    owl:inverseOf i:startedBy ;
+    owl:propertyChainAxiom _:n32ec2fa217d44ab29513d041a641c8ceb101,
+        _:n32ec2fa217d44ab29513d041a641c8ceb99 ;
+    owl:sameAs i:starts .
+
+i:after a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "after"@en ;
+    rdfs:comment "Starts after the other ends."@en ;
+    rdfs:domain owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:subPropertyOf i:after ;
+    owl:equivalentProperty i:after ;
+    owl:propertyChainAxiom _:n32ec2fa217d44ab29513d041a641c8ceb103,
+        _:n32ec2fa217d44ab29513d041a641c8ceb105,
+        _:n32ec2fa217d44ab29513d041a641c8ceb107,
+        _:n32ec2fa217d44ab29513d041a641c8ceb109,
+        _:n32ec2fa217d44ab29513d041a641c8ceb111,
+        _:n32ec2fa217d44ab29513d041a641c8ceb113,
+        _:n32ec2fa217d44ab29513d041a641c8ceb115,
+        _:n32ec2fa217d44ab29513d041a641c8ceb117,
+        _:n32ec2fa217d44ab29513d041a641c8ceb119,
+        _:n32ec2fa217d44ab29513d041a641c8ceb121,
+        _:n32ec2fa217d44ab29513d041a641c8ceb123,
+        _:n32ec2fa217d44ab29513d041a641c8ceb125,
+        _:n32ec2fa217d44ab29513d041a641c8ceb127,
+        _:n32ec2fa217d44ab29513d041a641c8ceb129,
+        _:n32ec2fa217d44ab29513d041a641c8ceb131,
+        _:n32ec2fa217d44ab29513d041a641c8ceb133,
+        _:n32ec2fa217d44ab29513d041a641c8ceb135,
+        _:n32ec2fa217d44ab29513d041a641c8ceb137,
+        _:n32ec2fa217d44ab29513d041a641c8ceb139,
+        _:n32ec2fa217d44ab29513d041a641c8ceb141,
+        _:n32ec2fa217d44ab29513d041a641c8ceb143 ;
+    owl:sameAs i:after .
+
+ex:move1Time a owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    owl:sameAs ex:move1Time ;
+    i:after ex:preflightTime ;
+    i:before ex:later ;
+    i:begin "2026-11-16T10:00:00+00:00"^^xsd:dateTime ;
+    i:containsInterval ex:aTime ;
+    i:end "2026-11-16T10:04:00+00:00"^^xsd:dateTime ;
+    i:equalTime ex:move1Time ;
+    i:finishedBy ex:bTime,
+        ex:lastVisitTime,
+        ex:touchTime ;
+    i:startedBy ex:firstVisitTime ;
+    i:starts ex:window ;
+    i:timeIntersects ex:aTime,
+        ex:bTime,
+        ex:firstVisitTime,
+        ex:lastVisitTime,
+        ex:move1Time,
+        ex:touchTime,
+        ex:window .
+
+i:finishedBy a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "finishedBy"@en ;
+    rdfs:comment "Earlier start and same end."@en ;
+    rdfs:domain owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:subPropertyOf i:finishedBy,
+        i:timeIntersects ;
+    owl:equivalentProperty i:finishedBy ;
+    owl:propertyChainAxiom _:n32ec2fa217d44ab29513d041a641c8ceb145,
+        _:n32ec2fa217d44ab29513d041a641c8ceb147 ;
+    owl:sameAs i:finishedBy .
+
+<https://example.org/industrial/ontology/machines> a owl:Ontology ;
+    rdfs:label "Machines"@en ;
+    owl:sameAs <https://example.org/industrial/ontology/machines> ;
+    owl:versionInfo "1.0.0" .
+
+<https://example.org/industrial/ontology/places> a owl:Ontology ;
+    rdfs:label "Places"@en ;
+    owl:sameAs <https://example.org/industrial/ontology/places> ;
+    owl:versionInfo "1.0.0" .
+
+i:startedBy a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "startedBy"@en ;
+    rdfs:comment "Same start and later end."@en ;
+    rdfs:domain owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:subPropertyOf i:startedBy,
+        i:timeIntersects ;
+    owl:equivalentProperty i:startedBy ;
+    owl:propertyChainAxiom _:n32ec2fa217d44ab29513d041a641c8ceb149,
+        _:n32ec2fa217d44ab29513d041a641c8ceb151 ;
+    owl:sameAs i:startedBy .
+
+i:meets a owl:ObjectProperty ;
+    rdfs:label "meets"@en ;
+    rdfs:comment "One interval ends exactly when the other begins."@en ;
+    rdfs:domain owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:subPropertyOf i:meets ;
+    owl:equivalentProperty i:meets ;
+    owl:inverseOf i:metBy ;
+    owl:propertyChainAxiom _:n32ec2fa217d44ab29513d041a641c8ceb153,
+        _:n32ec2fa217d44ab29513d041a641c8ceb155,
+        _:n32ec2fa217d44ab29513d041a641c8ceb157,
+        _:n32ec2fa217d44ab29513d041a641c8ceb159,
+        _:n32ec2fa217d44ab29513d041a641c8ceb161,
+        _:n32ec2fa217d44ab29513d041a641c8ceb163 ;
+    owl:sameAs i:meets .
+
+ex:bTime a owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    owl:sameAs ex:bTime ;
+    i:after ex:firstVisitTime,
+        ex:preflightTime ;
+    i:before ex:later ;
+    i:begin "2026-11-16T10:02:00+00:00"^^xsd:dateTime ;
+    i:during ex:window ;
+    i:end "2026-11-16T10:04:00+00:00"^^xsd:dateTime ;
+    i:equalTime ex:bTime ;
+    i:finishedBy ex:lastVisitTime,
+        ex:touchTime ;
+    i:finishes ex:move1Time ;
+    i:overlappedBy ex:aTime ;
+    i:timeIntersects ex:aTime,
+        ex:bTime,
+        ex:lastVisitTime,
+        ex:move1Time,
+        ex:touchTime,
+        ex:window .
+
+ex:window a owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    owl:sameAs ex:window ;
+    i:after ex:preflightTime ;
+    i:begin "2026-11-16T10:00:00+00:00"^^xsd:dateTime ;
+    i:containsInterval ex:aTime,
+        ex:bTime,
+        ex:lastVisitTime,
+        ex:later,
+        ex:touchTime ;
+    i:end "2026-11-16T10:10:00+00:00"^^xsd:dateTime ;
+    i:equalTime ex:window ;
+    i:startedBy ex:firstVisitTime,
+        ex:move1Time ;
+    i:timeIntersects ex:aTime,
+        ex:bTime,
+        ex:firstVisitTime,
+        ex:lastVisitTime,
+        ex:later,
+        ex:move1Time,
+        ex:touchTime,
+        ex:window .
+
+i:metBy a owl:ObjectProperty ;
+    rdfs:label "metBy"@en ;
+    rdfs:comment "Starts when the other ends."@en ;
+    rdfs:domain owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:subPropertyOf i:metBy ;
+    owl:equivalentProperty i:metBy ;
+    owl:propertyChainAxiom _:n32ec2fa217d44ab29513d041a641c8ceb165,
+        _:n32ec2fa217d44ab29513d041a641c8ceb167,
+        _:n32ec2fa217d44ab29513d041a641c8ceb169,
+        _:n32ec2fa217d44ab29513d041a641c8ceb171,
+        _:n32ec2fa217d44ab29513d041a641c8ceb173,
+        _:n32ec2fa217d44ab29513d041a641c8ceb175 ;
+    owl:sameAs i:metBy .
+
+<https://example.org/industrial/ontology/time> a owl:Ontology ;
+    rdfs:label "Time"@en ;
+    owl:sameAs <https://example.org/industrial/ontology/time> ;
+    owl:versionInfo "1.0.0" .
+
+ex:crossing a owl:Thing,
+        i:Corridor,
+        i:Place ;
+    owl:sameAs ex:crossing ;
+    i:adjacentTo ex:workshop ;
+    i:contains ex:crossingPatch ;
+    i:partOf ex:factory ;
+    i:rccDC ex:sideLane ;
+    i:rccEC ex:workshop ;
+    i:rccEQ ex:crossing,
+        ex:crossingAlias ;
+    i:rccPO ex:crossingExtension ;
+    i:rccTPPI ex:crossingPatch ;
+    i:spatialDisjoint ex:sideLane ;
+    i:spatialIntersects ex:crossing,
+        ex:crossingAlias,
+        ex:crossingExtension,
+        ex:crossingPatch,
+        ex:factory .
+
+i:equalTime a owl:ObjectProperty,
+        owl:SymmetricProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "equalTime"@en ;
+    rdfs:comment "Same endpoints, without identifying the RDF resources."@en ;
+    rdfs:domain owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:range owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    rdfs:subPropertyOf i:equalTime,
+        i:timeIntersects ;
+    owl:equivalentProperty i:equalTime ;
+    owl:sameAs i:equalTime .
+
+i:Action a owl:Class ;
+    rdfs:label "Action"@en ;
+    rdfs:comment "Event performed by one actor."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:subClassOf _:n6cc0c5f57d624a9fb889319ca154b16ab7,
+        owl:Thing,
+        i:Action,
+        i:Event ;
+    owl:equivalentClass i:Action ;
+    owl:sameAs i:Action .
+
+i:Device a owl:Class ;
+    rdfs:label "Device"@en ;
+    rdfs:comment "Physical equipment of an industrial facility."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:subClassOf owl:Thing,
+        i:Device ;
+    owl:equivalentClass i:Device ;
+    owl:sameAs i:Device .
+
+<https://example.org/industrial/ontology/events> a owl:Ontology ;
+    rdfs:label "Events"@en ;
+    owl:sameAs <https://example.org/industrial/ontology/events> ;
+    owl:versionInfo "1.0.0" .
+
+owl:Class owl:sameAs owl:Class .
+
+i:Interval a owl:Class ;
+    rdfs:label "Interval"@en ;
+    rdfs:comment "Non-empty time extent; numeric comparison uses half-open intervals [begin,end). Missing bounds remain unknown."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:subClassOf owl:Thing,
+        i:Interval,
+        i:TemporalEntity ;
+    owl:equivalentClass i:Interval ;
+    owl:sameAs i:Interval .
+
+i:Event a owl:Class ;
+    rdfs:label "Event"@en ;
+    rdfs:comment "Occurrence linking time, place, actors and equipment."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/events> ;
+    rdfs:subClassOf owl:Thing,
+        i:Event ;
+    owl:equivalentClass i:Event ;
+    owl:sameAs i:Event .
+
+i:Place a owl:Class ;
+    rdfs:label "Place"@en ;
+    rdfs:comment "Spatial region at the granularity chosen for the facility."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/places> ;
+    rdfs:subClassOf owl:Thing,
+        i:Place ;
+    owl:equivalentClass i:Place ;
+    owl:sameAs i:Place .
+
+i:TemporalEntity a owl:Class ;
+    rdfs:label "Temporal entity"@en ;
+    rdfs:comment "Instant or interval used to date an observation or event."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/time> ;
+    rdfs:subClassOf owl:Thing,
+        i:TemporalEntity ;
+    owl:equivalentClass i:TemporalEntity ;
+    owl:sameAs i:TemporalEntity .
+
+rdfs:Datatype owl:sameAs rdfs:Datatype .
+
+owl:ObjectProperty owl:sameAs owl:ObjectProperty .
+
+() owl:sameAs () .
+
+owl:Thing a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass owl:Thing ;
+    owl:sameAs owl:Thing .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb1 rdf:first i:equalTime ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb2 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb1 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb10 rdf:first i:starts ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb10 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb100 rdf:first i:equalTime ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb100 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb101 rdf:first i:equalTime ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb102 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb101 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb102 rdf:first i:starts ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb102 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb103 rdf:first i:overlappedBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb104 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb103 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb104 rdf:first i:metBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb104 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb105 rdf:first i:after ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb106 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb105 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb106 rdf:first i:finishedBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb106 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb107 rdf:first i:metBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb108 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb107 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb108 rdf:first i:startedBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb108 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb109 rdf:first i:metBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb110 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb109 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb11 rdf:first i:startedBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb12 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb11 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb110 rdf:first i:metBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb110 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb111 rdf:first i:after ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb112 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb111 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb112 rdf:first i:equalTime ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb112 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb113 rdf:first i:overlappedBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb114 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb113 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb114 rdf:first i:after ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb114 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb115 rdf:first i:during ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb116 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb115 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb116 rdf:first i:after ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb116 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb117 rdf:first i:during ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb118 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb117 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb118 rdf:first i:metBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb118 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb119 rdf:first i:after ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb120 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb119 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb12 rdf:first i:finishes ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb12 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb120 rdf:first i:metBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb120 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb121 rdf:first i:after ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb122 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb121 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb122 rdf:first i:containsInterval ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb122 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb123 rdf:first i:metBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb124 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb123 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb124 rdf:first i:after ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb124 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb125 rdf:first i:after ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb126 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb125 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb126 rdf:first i:overlappedBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb126 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb127 rdf:first i:finishes ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb128 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb127 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb128 rdf:first i:after ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb128 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb129 rdf:first i:after ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb130 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb129 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb13 rdf:first i:overlappedBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb14 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb13 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb130 rdf:first i:finishes ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb130 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb131 rdf:first i:equalTime ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb132 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb131 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb132 rdf:first i:after ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb132 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb133 rdf:first i:startedBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb134 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb133 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb134 rdf:first i:after ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb134 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb135 rdf:first i:metBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb136 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb135 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb136 rdf:first i:overlappedBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb136 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb137 rdf:first i:finishes ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb138 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb137 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb138 rdf:first i:metBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb138 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb139 rdf:first i:starts ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb140 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb139 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb14 rdf:first i:equalTime ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb14 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb140 rdf:first i:after ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb140 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb141 rdf:first i:metBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb142 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb141 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb142 rdf:first i:containsInterval ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb142 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb143 rdf:first i:after ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb144 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb143 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb144 rdf:first i:startedBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb144 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb145 rdf:first i:equalTime ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb146 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb145 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb146 rdf:first i:finishedBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb146 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb147 rdf:first i:finishedBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb148 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb147 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb148 rdf:first i:equalTime ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb148 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb149 rdf:first i:equalTime ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb150 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb149 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb15 rdf:first i:overlappedBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb16 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb15 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb150 rdf:first i:startedBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb150 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb151 rdf:first i:startedBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb152 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb151 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb152 rdf:first i:equalTime ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb152 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb153 rdf:first i:meets ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb154 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb153 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb154 rdf:first i:starts ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb154 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb155 rdf:first i:meets ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb156 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb155 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb156 rdf:first i:equalTime ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb156 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb157 rdf:first i:equalTime ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb158 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb157 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb158 rdf:first i:meets ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb158 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb159 rdf:first i:finishes ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb160 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb159 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb16 rdf:first i:finishes ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb16 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb160 rdf:first i:meets ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb160 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb161 rdf:first i:meets ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb162 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb161 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb162 rdf:first i:startedBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb162 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb163 rdf:first i:finishedBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb164 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb163 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb164 rdf:first i:meets ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb164 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb165 rdf:first i:equalTime ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb166 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb165 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb166 rdf:first i:metBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb166 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb167 rdf:first i:startedBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb168 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb167 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb168 rdf:first i:metBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb168 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb169 rdf:first i:metBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb170 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb169 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb17 rdf:first i:equalTime ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb18 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb17 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb170 rdf:first i:finishes ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb170 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb171 rdf:first i:starts ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb172 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb171 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb172 rdf:first i:metBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb172 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb173 rdf:first i:metBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb174 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb173 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb174 rdf:first i:finishedBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb174 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb175 rdf:first i:metBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb176 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb175 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb176 rdf:first i:equalTime ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb176 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb18 rdf:first i:overlappedBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb18 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb19 rdf:first i:startedBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb20 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb19 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb2 rdf:first i:overlaps ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb2 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb20 rdf:first i:overlappedBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb20 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb21 rdf:first i:finishes ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb22 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb21 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb22 rdf:first i:during ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb22 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb23 rdf:first i:starts ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb24 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb23 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb24 rdf:first i:finishes ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb24 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb25 rdf:first i:starts ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb26 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb25 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb26 rdf:first i:during ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb26 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb27 rdf:first i:finishes ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb28 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb27 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb28 rdf:first i:starts ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb28 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb29 rdf:first i:equalTime ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb30 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb29 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb3 rdf:first i:finishedBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb4 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb3 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb30 rdf:first i:during ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb30 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb31 rdf:first i:during ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb32 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb31 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb32 rdf:first i:finishes ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb32 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb33 rdf:first i:during ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb34 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb33 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb34 rdf:first i:starts ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb34 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb35 rdf:first i:during ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb36 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb35 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb36 rdf:first i:equalTime ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb36 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb37 rdf:first i:finishedBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb38 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb37 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb38 rdf:first i:containsInterval ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb38 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb39 rdf:first i:containsInterval ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb40 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb39 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb4 rdf:first i:overlaps ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb4 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb40 rdf:first i:equalTime ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb40 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb41 rdf:first i:equalTime ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb42 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb41 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb42 rdf:first i:containsInterval ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb42 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb43 rdf:first i:startedBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb44 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb43 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb44 rdf:first i:finishedBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb44 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb45 rdf:first i:containsInterval ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb46 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb45 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb46 rdf:first i:finishedBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb46 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb47 rdf:first i:finishedBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb48 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb47 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb48 rdf:first i:startedBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb48 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb49 rdf:first i:startedBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb50 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb49 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb5 rdf:first i:finishedBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb6 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb5 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb50 rdf:first i:containsInterval ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb50 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb51 rdf:first i:containsInterval ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb52 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb51 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb52 rdf:first i:startedBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb52 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb53 rdf:first i:equalTime ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb54 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb53 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb54 rdf:first i:before ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb54 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb55 rdf:first i:starts ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb56 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb55 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb56 rdf:first i:meets ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb56 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb57 rdf:first i:meets ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb58 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb57 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb58 rdf:first i:meets ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb58 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb59 rdf:first i:meets ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb60 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb59 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb6 rdf:first i:starts ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb6 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb60 rdf:first i:overlaps ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb60 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb61 rdf:first i:before ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb62 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb61 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb62 rdf:first i:finishedBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb62 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb63 rdf:first i:finishes ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb64 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb63 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb64 rdf:first i:before ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb64 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb65 rdf:first i:before ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb66 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb65 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb66 rdf:first i:startedBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb66 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb67 rdf:first i:meets ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb68 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb67 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb68 rdf:first i:before ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb68 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb69 rdf:first i:before ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb70 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb69 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb7 rdf:first i:overlaps ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb8 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb7 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb70 rdf:first i:overlaps ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb70 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb71 rdf:first i:meets ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb72 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb71 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb72 rdf:first i:finishedBy ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb72 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb73 rdf:first i:overlaps ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb74 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb73 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb74 rdf:first i:before ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb74 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb75 rdf:first i:during ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb76 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb75 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb76 rdf:first i:before ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb76 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb77 rdf:first i:before ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb78 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb77 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb78 rdf:first i:starts ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb78 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb79 rdf:first i:overlaps ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb80 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb79 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb8 rdf:first i:equalTime ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb8 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb80 rdf:first i:meets ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb80 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb81 rdf:first i:starts ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb82 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb81 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb82 rdf:first i:before ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb82 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb83 rdf:first i:during ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb84 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb83 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb84 rdf:first i:meets ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb84 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb85 rdf:first i:before ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb86 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb85 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb86 rdf:first i:meets ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb86 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb87 rdf:first i:before ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb88 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb87 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb88 rdf:first i:containsInterval ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb88 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb89 rdf:first i:meets ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb90 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb89 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb9 rdf:first i:overlaps ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb10 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb9 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb90 rdf:first i:containsInterval ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb90 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb91 rdf:first i:before ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb92 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb91 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb92 rdf:first i:equalTime ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb92 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb93 rdf:first i:finishedBy ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb94 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb93 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb94 rdf:first i:before ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb94 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb95 rdf:first i:finishes ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb96 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb95 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb96 rdf:first i:equalTime ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb96 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb97 rdf:first i:equalTime ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb98 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb97 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb98 rdf:first i:finishes ;
+    rdf:rest () ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb98 .
+
+_:n32ec2fa217d44ab29513d041a641c8ceb99 rdf:first i:starts ;
+    rdf:rest _:n32ec2fa217d44ab29513d041a641c8ceb100 ;
+    owl:sameAs _:n32ec2fa217d44ab29513d041a641c8ceb99 .
+
+_:n6cc0c5f57d624a9fb889319ca154b16ab1 rdf:first i:realizesFunction ;
+    rdf:rest _:n6cc0c5f57d624a9fb889319ca154b16ab2 ;
+    owl:sameAs _:n6cc0c5f57d624a9fb889319ca154b16ab1 .
+
+_:n6cc0c5f57d624a9fb889319ca154b16ab2 rdf:first i:yields ;
+    rdf:rest () ;
+    owl:sameAs _:n6cc0c5f57d624a9fb889319ca154b16ab2 .
+
+_:n6cc0c5f57d624a9fb889319ca154b16ab3 rdf:first i:realizesFunction ;
+    rdf:rest _:n6cc0c5f57d624a9fb889319ca154b16ab4 ;
+    owl:sameAs _:n6cc0c5f57d624a9fb889319ca154b16ab3 .
+
+_:n6cc0c5f57d624a9fb889319ca154b16ab4 rdf:first i:requires ;
+    rdf:rest () ;
+    owl:sameAs _:n6cc0c5f57d624a9fb889319ca154b16ab4 .
+
+_:n8cdf2c6b0e5f474ea3e01ff41dfedf23b1 rdf:first i:hasComponent ;
+    rdf:rest _:n8cdf2c6b0e5f474ea3e01ff41dfedf23b2 ;
+    owl:sameAs _:n8cdf2c6b0e5f474ea3e01ff41dfedf23b1 .
+
+_:n8cdf2c6b0e5f474ea3e01ff41dfedf23b2 rdf:first i:offersFunction ;
+    rdf:rest () ;
+    owl:sameAs _:n8cdf2c6b0e5f474ea3e01ff41dfedf23b2 .
+
+_:naaef5edc50ed444c892f33594ab57535b1 rdf:first i:rccPO ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b2 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b1 .
+
+_:naaef5edc50ed444c892f33594ab57535b10 rdf:first i:rccEQ ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b10 .
+
+_:naaef5edc50ed444c892f33594ab57535b11 rdf:first i:rccEQ ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b12 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b11 .
+
+_:naaef5edc50ed444c892f33594ab57535b12 rdf:first i:rccTPP ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b12 .
+
+_:naaef5edc50ed444c892f33594ab57535b13 rdf:first i:rccTPP ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b14 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b13 .
+
+_:naaef5edc50ed444c892f33594ab57535b14 rdf:first i:rccNTPP ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b14 .
+
+_:naaef5edc50ed444c892f33594ab57535b15 rdf:first i:rccNTPP ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b16 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b15 .
+
+_:naaef5edc50ed444c892f33594ab57535b16 rdf:first i:rccEQ ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b16 .
+
+_:naaef5edc50ed444c892f33594ab57535b17 rdf:first i:rccEQ ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b18 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b17 .
+
+_:naaef5edc50ed444c892f33594ab57535b18 rdf:first i:rccNTPP ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b18 .
+
+_:naaef5edc50ed444c892f33594ab57535b19 rdf:first i:rccNTPP ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b20 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b19 .
+
+_:naaef5edc50ed444c892f33594ab57535b2 rdf:first i:rccEQ ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b2 .
+
+_:naaef5edc50ed444c892f33594ab57535b20 rdf:first i:rccTPP ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b20 .
+
+_:naaef5edc50ed444c892f33594ab57535b21 rdf:first i:rccEQ ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b22 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b21 .
+
+_:naaef5edc50ed444c892f33594ab57535b22 rdf:first i:rccTPPI ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b22 .
+
+_:naaef5edc50ed444c892f33594ab57535b23 rdf:first i:rccTPPI ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b24 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b23 .
+
+_:naaef5edc50ed444c892f33594ab57535b24 rdf:first i:rccEQ ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b24 .
+
+_:naaef5edc50ed444c892f33594ab57535b25 rdf:first i:rccEQ ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b26 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b25 .
+
+_:naaef5edc50ed444c892f33594ab57535b26 rdf:first i:rccDC ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b26 .
+
+_:naaef5edc50ed444c892f33594ab57535b27 rdf:first i:rccDC ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b28 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b27 .
+
+_:naaef5edc50ed444c892f33594ab57535b28 rdf:first i:rccEQ ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b28 .
+
+_:naaef5edc50ed444c892f33594ab57535b29 rdf:first i:rccDC ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b30 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b29 .
+
+_:naaef5edc50ed444c892f33594ab57535b3 rdf:first i:rccEQ ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b4 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b3 .
+
+_:naaef5edc50ed444c892f33594ab57535b30 rdf:first i:rccNTPPI ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b30 .
+
+_:naaef5edc50ed444c892f33594ab57535b31 rdf:first i:rccDC ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b32 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b31 .
+
+_:naaef5edc50ed444c892f33594ab57535b32 rdf:first i:rccTPPI ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b32 .
+
+_:naaef5edc50ed444c892f33594ab57535b33 rdf:first i:rccTPP ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b34 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b33 .
+
+_:naaef5edc50ed444c892f33594ab57535b34 rdf:first i:rccDC ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b34 .
+
+_:naaef5edc50ed444c892f33594ab57535b35 rdf:first i:rccNTPP ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b36 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b35 .
+
+_:naaef5edc50ed444c892f33594ab57535b36 rdf:first i:rccDC ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b36 .
+
+_:naaef5edc50ed444c892f33594ab57535b37 rdf:first i:rccNTPP ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b38 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b37 .
+
+_:naaef5edc50ed444c892f33594ab57535b38 rdf:first i:rccEC ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b38 .
+
+_:naaef5edc50ed444c892f33594ab57535b39 rdf:first i:rccEC ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b40 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b39 .
+
+_:naaef5edc50ed444c892f33594ab57535b4 rdf:first i:rccPO ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b4 .
+
+_:naaef5edc50ed444c892f33594ab57535b40 rdf:first i:rccNTPPI ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b40 .
+
+_:naaef5edc50ed444c892f33594ab57535b41 rdf:first i:rccEQ ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b42 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b41 .
+
+_:naaef5edc50ed444c892f33594ab57535b42 rdf:first i:rccNTPPI ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b42 .
+
+_:naaef5edc50ed444c892f33594ab57535b43 rdf:first i:rccNTPPI ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b44 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b43 .
+
+_:naaef5edc50ed444c892f33594ab57535b44 rdf:first i:rccEQ ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b44 .
+
+_:naaef5edc50ed444c892f33594ab57535b45 rdf:first i:rccNTPPI ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b46 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b45 .
+
+_:naaef5edc50ed444c892f33594ab57535b46 rdf:first i:rccTPPI ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b46 .
+
+_:naaef5edc50ed444c892f33594ab57535b47 rdf:first i:rccTPPI ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b48 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b47 .
+
+_:naaef5edc50ed444c892f33594ab57535b48 rdf:first i:rccNTPPI ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b48 .
+
+_:naaef5edc50ed444c892f33594ab57535b49 rdf:first i:contains ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b50 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b49 .
+
+_:naaef5edc50ed444c892f33594ab57535b5 rdf:first i:rccEQ ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b6 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b5 .
+
+_:naaef5edc50ed444c892f33594ab57535b50 rdf:first i:spatialIntersects ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b50 .
+
+_:naaef5edc50ed444c892f33594ab57535b6 rdf:first i:rccEC ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b6 .
+
+_:naaef5edc50ed444c892f33594ab57535b7 rdf:first i:rccEC ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b8 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b7 .
+
+_:naaef5edc50ed444c892f33594ab57535b8 rdf:first i:rccEQ ;
+    rdf:rest () ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b8 .
+
+_:naaef5edc50ed444c892f33594ab57535b9 rdf:first i:rccTPP ;
+    rdf:rest _:naaef5edc50ed444c892f33594ab57535b10 ;
+    owl:sameAs _:naaef5edc50ed444c892f33594ab57535b9 .
+
+_:n6cc0c5f57d624a9fb889319ca154b16ab5 a owl:Restriction ;
+    owl:onClass i:Tool ;
+    owl:onProperty i:placedTool ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:sameAs _:n6cc0c5f57d624a9fb889319ca154b16ab5 .
+
+_:n6cc0c5f57d624a9fb889319ca154b16ab6 a owl:Restriction ;
+    owl:onClass i:Place ;
+    owl:onProperty i:atPlace ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:sameAs _:n6cc0c5f57d624a9fb889319ca154b16ab6 .
+
+_:n691ea62f35844be7ab7c159409aafed5b1 a owl:Restriction ;
+    owl:onClass i:Interval ;
+    owl:onProperty i:legInterval ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:sameAs _:n691ea62f35844be7ab7c159409aafed5b1 .
+
+_:n691ea62f35844be7ab7c159409aafed5b2 a owl:Restriction ;
+    owl:onClass i:Place ;
+    owl:onProperty i:traverses ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:sameAs _:n691ea62f35844be7ab7c159409aafed5b2 .
+
+_:n8cdf2c6b0e5f474ea3e01ff41dfedf23b3 a owl:Restriction ;
+    rdfs:subClassOf _:n8cdf2c6b0e5f474ea3e01ff41dfedf23b3 ;
+    owl:equivalentClass _:n8cdf2c6b0e5f474ea3e01ff41dfedf23b3 ;
+    owl:onProperty i:offersFunction ;
+    owl:sameAs _:n8cdf2c6b0e5f474ea3e01ff41dfedf23b3 ;
+    owl:someValuesFrom i:Function .
+
+_:n6cc0c5f57d624a9fb889319ca154b16ab7 a owl:Restriction ;
+    owl:onClass i:Agent ;
+    owl:onProperty i:hasActor ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:sameAs _:n6cc0c5f57d624a9fb889319ca154b16ab7 .

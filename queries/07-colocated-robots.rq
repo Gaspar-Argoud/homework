@@ -1,0 +1,14 @@
+PREFIX i: <https://example.org/industrial/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT DISTINCT ?robotA ?robotB ?place WHERE {
+  ?robotA a i:Robot .
+  { ?robotA owl:differentFrom ?robotB } UNION { ?robotB owl:differentFrom ?robotA }
+  ?robotB a i:Robot .
+  ?moveA a i:Movement ; i:hasActor ?robotA ; i:hasVisit ?visitA .
+  ?moveB a i:Movement ; i:hasActor ?robotB ; i:hasVisit ?visitB .
+  ?visitA i:atPlace ?place ; i:occursDuring ?timeA .
+  ?visitB i:atPlace ?place ; i:occursDuring ?timeB .
+  ?timeA i:timeIntersects ?timeB .
+  FILTER (STR(?robotA) < STR(?robotB))
+}
+ORDER BY ?robotA ?robotB ?place

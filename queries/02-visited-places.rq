@@ -1,0 +1,7 @@
+PREFIX i: <https://example.org/industrial/>
+PREFIX ex: <https://example.org/industrial/example/>
+SELECT ?index ?place WHERE {
+  ex:move1 i:hasVisit ?visit .
+  ?visit i:visitIndex ?index ; i:atPlace ?place .
+}
+ORDER BY ?index

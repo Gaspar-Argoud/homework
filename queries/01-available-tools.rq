@@ -1,0 +1,12 @@
+PREFIX i: <https://example.org/industrial/>
+PREFIX ex: <https://example.org/industrial/example/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?tool ?place WHERE {
+  VALUES (?requestedPlace ?at) { (ex:rack "2026-11-16T10:02:00Z"^^xsd:dateTime) }
+  ?observation a i:ToolPlacement ; i:placedTool ?tool ; i:atPlace ?place ;
+               i:available true ; i:occursDuring ?interval .
+  ?place i:partOf* ?requestedPlace .
+  ?interval i:begin ?begin ; i:end ?end .
+  FILTER (?begin <= ?at && ?at < ?end)
+}
+ORDER BY ?tool

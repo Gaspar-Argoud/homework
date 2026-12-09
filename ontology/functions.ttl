@@ -1,0 +1,46 @@
+@prefix i: <https://example.org/industrial/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+i:ManufacturingFunction a owl:Class ;
+    rdfs:label "Manufacturing function"@en ;
+    rdfs:comment "Capability to transform a workpiece."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/functions> ;
+    rdfs:subClassOf i:Function .
+
+i:TransportFunction a owl:Class ;
+    rdfs:label "Transport function"@en ;
+    rdfs:comment "Capability to move an item."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/functions> ;
+    rdfs:subClassOf i:Function .
+
+i:realizesFunction a owl:ObjectProperty ;
+    rdfs:label "realizes function"@en ;
+    rdfs:comment "Action invocation of a persistent capability."@en ;
+    rdfs:domain i:Action ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/functions> ;
+    rdfs:range i:Function .
+
+i:requires a owl:ObjectProperty ;
+    rdfs:label "requires"@en ;
+    rdfs:comment "Condition specified by a function; not assumed to hold."@en ;
+    rdfs:domain i:Function ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/functions> ;
+    rdfs:range i:StateAssertion .
+
+i:yields a owl:ObjectProperty ;
+    rdfs:label "yields"@en ;
+    rdfs:comment "Expected state on successful execution; failure does not establish it."@en ;
+    rdfs:domain i:Function ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/functions> ;
+    rdfs:range i:StateAssertion .
+
+i:Function a owl:Class ;
+    rdfs:label "Function"@en ;
+    rdfs:comment "Persistent capability; distinct from a dated execution event."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/functions> ;
+    owl:disjointWith i:Event .
+
+<https://example.org/industrial/ontology/functions> a owl:Ontology ;
+    rdfs:label "Functions"@en ;
+    owl:versionInfo "1.0.0" .

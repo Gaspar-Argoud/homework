@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog" prefer="public">
+  <uri name="https://example.org/industrial/ontology/machines" uri="ontology/machines.ttl"/>
+  <uri name="https://example.org/industrial/ontology/functions" uri="ontology/functions.ttl"/>
+  <uri name="https://example.org/industrial/ontology/places" uri="ontology/places.ttl"/>
+  <uri name="https://example.org/industrial/ontology/time" uri="ontology/time.ttl"/>
+  <uri name="https://example.org/industrial/ontology/events" uri="ontology/events.ttl"/>
+  <uri name="https://example.org/industrial/ontology/itineraries" uri="ontology/itineraries.ttl"/>
+</catalog>

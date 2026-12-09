@@ -1,0 +1,10 @@
+PREFIX i: <https://example.org/industrial/>
+CONSTRUCT { ?upstream i:directlyFeeds ?downstream }
+WHERE {
+  ?connection a i:Connection ; i:fromPoint ?output ; i:toPoint ?input .
+  ?output a i:OutputArea .
+  ?input a i:InputArea .
+  ?upstream a i:Machine ; i:hasPoint ?output .
+  ?downstream a i:Machine ; i:hasPoint ?input .
+  FILTER (?upstream != ?downstream)
+}

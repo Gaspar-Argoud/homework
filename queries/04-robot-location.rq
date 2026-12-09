@@ -1,0 +1,11 @@
+PREFIX i: <https://example.org/industrial/>
+PREFIX ex: <https://example.org/industrial/example/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?place WHERE {
+  VALUES (?robot ?at) { (ex:robot1 "2026-11-16T10:02:00Z"^^xsd:dateTime) }
+  ?move a i:Movement ; i:hasActor ?robot ; i:hasVisit ?visit .
+  ?visit i:atPlace ?place ; i:occursDuring ?interval .
+  ?interval i:begin ?begin ; i:end ?end .
+  FILTER (?begin <= ?at && ?at < ?end)
+}
+ORDER BY ?place

@@ -1,0 +1,312 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix ex: <https://example.org/industrial/example/> .
+@prefix i: <https://example.org/industrial/> .
+@prefix onto: <https://ci.mines-stetienne.fr/kg/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ci.mines-stetienne.fr/kg/> rdfs:label "RDF file with links to other relevant RDF files for the summer school"@en ;
+    rdfs:comment "This provides information about the industrial scenario for a production line that fills in, seals, and packages yoghurts. This file provides links to descriptions of the machines and environments that may be usable to complete the scenario."@en ;
+    rdfs:seeAlso <http://yggdrasil.interactions.ics.unisg.ch/environments/61/workspaces/102>,
+        <https://ci.mines-stetienne.fr/kg/ble-devices>,
+        <https://ci.mines-stetienne.fr/kg/cup-provider>,
+        <https://ci.mines-stetienne.fr/kg/dairy-product-provider>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/itm>,
+        <https://docs.google.com/document/d/1o3e5T8SiQ6ZZHlIWVESTfnZQDnnFq_yZmbmMrYPo3rQ/edit> .
+
+<https://ci.mines-stetienne.fr/kg/#distributedProductionLine> a ssn:System ;
+    rdfs:label "distributed summer school production line"@en ;
+    rdfs:comment "This is the production line that involves things from Switzerland for the summer school on AI for Industry 4.0."@en ;
+    ssn:hasSubSystem <https://ci.mines-stetienne.fr/kg/cup-provider#this>,
+        <https://ci.mines-stetienne.fr/kg/dairy-product-provider#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/bosch-apas#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/dx10#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/vl10#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/xy10#this>,
+        <https://yggdrasil.interactions.ics.unisg.ch/environments/61/workspaces/102/artifacts/leubot1> ;
+    onto:inputSystem <https://ci.mines-stetienne.fr/kg/itmfactory/vl10#this> ;
+    onto:outputSystem <https://ci.mines-stetienne.fr/kg/itmfactory/xy10#this> .
+
+<https://ci.mines-stetienne.fr/kg/#productionLine> a ssn:System,
+        i:ProductionLine ;
+    rdfs:label "summer school production line"@en ;
+    rdfs:comment "This is the basic production line in Saint-Étienne for the summer school on AI for Industry 4.0, comprising a storage rack, a filling machine, a potting machine, and a packaging machine."@en ;
+    ssn:hasSubSystem <https://ci.mines-stetienne.fr/kg/cup-provider#this>,
+        <https://ci.mines-stetienne.fr/kg/dairy-product-provider#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/bosch-apas#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/dx10#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/vl10#this>,
+        <https://ci.mines-stetienne.fr/kg/itmfactory/xy10#this> ;
+    onto:inputSystem <https://ci.mines-stetienne.fr/kg/itmfactory/vl10#this> ;
+    onto:outputSystem <https://ci.mines-stetienne.fr/kg/itmfactory/xy10#this> ;
+    i:installedAt ex:workshop .
+
+ex:crossingPatch a i:Place ;
+    i:partOf ex:crossing ;
+    i:spatialIntersects ex:crossing .
+
+ex:drillPlacement a i:ToolPlacement ;
+    i:atPlace ex:rack ;
+    i:available false ;
+    i:occursDuring ex:window ;
+    i:placedTool ex:drill .
+
+ex:failedLoad a i:Transfer ;
+    i:atPlace ex:rack ;
+    i:hasActor ex:robot1 ;
+    i:occursDuring ex:aTime ;
+    i:realizesFunction ex:carry ;
+    i:succeeded false .
+
+ex:load a i:Transfer ;
+    i:atPlace ex:rack ;
+    i:hasActor ex:robot1 ;
+    i:occursAt ex:t0 ;
+    i:realizesFunction ex:carry ;
+    i:succeeded true .
+
+ex:move1 a i:Movement ;
+    i:hasActor ex:robot1 ;
+    i:hasVisit ex:v1,
+        ex:v2,
+        ex:v3 ;
+    i:occursDuring ex:move1Time ;
+    i:usesItinerary ex:routeA .
+
+ex:routeB a i:Itinerary ;
+    i:assignedTo ex:robot2 ;
+    i:hasLeg ex:legB .
+
+ex:routeDisjoint a i:Itinerary ;
+    i:assignedTo ex:robot2 ;
+    i:hasLeg ex:legDisjoint .
+
+ex:routeLater a i:Itinerary ;
+    i:assignedTo ex:robot2 ;
+    i:hasLeg ex:legLater .
+
+ex:routeTouch a i:Itinerary ;
+    i:assignedTo ex:robot2 ;
+    i:hasLeg ex:legTouch .
+
+ex:spannerPlacement a i:ToolPlacement ;
+    i:atPlace ex:rackBay ;
+    i:available true ;
+    i:occursDuring ex:window ;
+    i:placedTool ex:spanner .
+
+ex:startEvent a i:Event ;
+    i:atPlace ex:rack ;
+    i:occursAt ex:t0 .
+
+ex:unknownA a i:Interval ;
+    i:before ex:unknownB .
+
+ex:drill a i:Tool .
+
+ex:empty a i:StateAssertion ;
+    i:ofEntity ex:robot1 ;
+    i:stateName "empty" .
+
+ex:firstVisitTime a i:Interval ;
+    i:begin "2026-11-16T10:00:00+00:00"^^xsd:dateTime ;
+    i:end "2026-11-16T10:01:00+00:00"^^xsd:dateTime .
+
+ex:lastVisitTime a i:Interval ;
+    i:begin "2026-11-16T10:03:00+00:00"^^xsd:dateTime ;
+    i:end "2026-11-16T10:04:00+00:00"^^xsd:dateTime .
+
+ex:later a i:Interval ;
+    i:begin "2026-11-16T10:05:00+00:00"^^xsd:dateTime ;
+    i:end "2026-11-16T10:06:00+00:00"^^xsd:dateTime .
+
+ex:legA a i:Leg ;
+    i:legIndex "1"^^xsd:positiveInteger ;
+    i:legInterval ex:aTime ;
+    i:traverses ex:crossing .
+
+ex:legB a i:Leg ;
+    i:legIndex "1"^^xsd:positiveInteger ;
+    i:legInterval ex:bTime ;
+    i:traverses ex:crossing .
+
+ex:legDisjoint a i:Leg ;
+    i:legIndex "1"^^xsd:positiveInteger ;
+    i:legInterval ex:bTime ;
+    i:traverses ex:sideLane .
+
+ex:legLater a i:Leg ;
+    i:legIndex "1"^^xsd:positiveInteger ;
+    i:legInterval ex:later ;
+    i:traverses ex:crossing .
+
+ex:legTouch a i:Leg ;
+    i:legIndex "1"^^xsd:positiveInteger ;
+    i:legInterval ex:touchTime ;
+    i:traverses ex:crossing .
+
+ex:loaded a i:StateAssertion ;
+    i:ofEntity ex:robot1 ;
+    i:stateName "loaded" .
+
+ex:rackBay a i:Place ;
+    i:partOf ex:rack .
+
+ex:routeA a i:Itinerary ;
+    i:assignedTo ex:robot1 ;
+    i:hasLeg ex:legA .
+
+ex:sideLane a i:Corridor ;
+    i:partOf ex:factory ;
+    i:spatialDisjoint ex:crossing .
+
+ex:spanner a i:Tool .
+
+ex:touchTime a i:Interval ;
+    i:begin "2026-11-16T10:03:00+00:00"^^xsd:dateTime ;
+    i:end "2026-11-16T10:04:00+00:00"^^xsd:dateTime .
+
+ex:unknownB a i:Interval ;
+    i:meets ex:unknownC .
+
+ex:unknownC a i:Interval .
+
+ex:v1 a i:Visit ;
+    i:atPlace ex:rack ;
+    i:occursDuring ex:firstVisitTime ;
+    i:visitIndex "1"^^xsd:positiveInteger .
+
+ex:v2 a i:Visit ;
+    i:atPlace ex:crossing ;
+    i:occursDuring ex:aTime ;
+    i:visitIndex "2"^^xsd:positiveInteger .
+
+ex:v3 a i:Visit ;
+    i:atPlace ex:workshop ;
+    i:occursDuring ex:lastVisitTime ;
+    i:visitIndex "3"^^xsd:positiveInteger .
+
+<https://ci.mines-stetienne.fr/kg/itmfactory/bosch-apas#this> a i:Machine ;
+    i:offersFunction ex:carry .
+
+<https://ci.mines-stetienne.fr/kg/itmfactory/dx10#this> a i:Machine ;
+    i:offersFunction ex:makeYoghurt .
+
+ex:bTime a i:Interval ;
+    i:begin "2026-11-16T10:02:00+00:00"^^xsd:dateTime ;
+    i:end "2026-11-16T10:04:00+00:00"^^xsd:dateTime .
+
+ex:t0 a i:Instant ;
+    i:timeValue "2026-11-16T10:00:00+00:00"^^xsd:dateTime .
+
+ex:aTime a i:Interval ;
+    i:begin "2026-11-16T10:01:00+00:00"^^xsd:dateTime ;
+    i:end "2026-11-16T10:03:00+00:00"^^xsd:dateTime .
+
+ex:makeYoghurt a i:ManufacturingFunction .
+
+ex:window a i:Interval ;
+    i:begin "2026-11-16T10:00:00+00:00"^^xsd:dateTime ;
+    i:end "2026-11-16T10:10:00+00:00"^^xsd:dateTime .
+
+<https://ci.mines-stetienne.fr/kg/itmfactory/vl10#this> a i:Machine ;
+    i:installedAt ex:workshop ;
+    i:offersFunction ex:makeYoghurt .
+
+<https://ci.mines-stetienne.fr/kg/itmfactory/xy10#this> a i:Machine ;
+    i:offersFunction ex:makeYoghurt .
+
+ex:factory a i:Place ;
+    rdfs:label "Factory"@en .
+
+ex:robot2 a i:Robot ;
+    owl:differentFrom ex:robot1 ;
+    i:offersFunction ex:carry .
+
+ex:workshop a i:Workshop ;
+    i:partOf ex:factory .
+
+ex:carry a i:TransportFunction ;
+    i:requires ex:empty ;
+    i:yields ex:loaded .
+
+ex:rack a i:Warehouse ;
+    i:partOf ex:factory .
+
+ex:robot1 a i:Robot ;
+    i:offersFunction ex:carry .
+
+ex:crossing a i:Corridor ;
+    i:adjacentTo ex:workshop ;
+    i:partOf ex:factory .
+
+
+# Additional synthetic examples for the final requirements.
+ex:crossingPatch i:rccTPP ex:crossing .
+ex:rackBay i:rccNTPP ex:rack .
+ex:crossingAlias a i:Place ; i:rccEQ ex:crossing .
+ex:crossingExtension a i:Corridor ; i:rccPO ex:crossing .
+
+ex:move2 a i:Movement ; i:hasActor ex:robot2 ; i:occursDuring ex:bTime ; i:hasVisit ex:visitRobot2 .
+ex:visitRobot2 a i:Visit ; i:atPlace ex:crossing ; i:occursDuring ex:bTime ;
+    i:visitIndex "1"^^xsd:positiveInteger .
+
+ex:crate a i:Payload .
+ex:crateAtRack a i:PayloadPlacement ; i:payload ex:crate ; i:atPlace ex:rack ; i:occursAt ex:t0 .
+ex:pickup a i:Pick ; i:hasActor ex:robot1 ; i:payload ex:crate ; i:atPlace ex:rack ;
+    i:succeeded true ; i:occursAt ex:t0 .
+ex:tDrop a i:Instant ; i:timeValue "2026-11-16T10:11:00Z"^^xsd:dateTime .
+ex:drop a i:Release ; i:hasActor ex:robot1 ; i:payload ex:crate ; i:atPlace ex:workshop ;
+    i:succeeded true ; i:occursAt ex:tDrop ; i:releasesPick ex:pickup .
+
+ex:vl10Outlet a i:OutputArea .
+ex:dx10Inlet a i:InputArea .
+ex:transferLink a i:Connection ; i:fromPoint ex:vl10Outlet ; i:toPoint ex:dx10Inlet .
+<https://ci.mines-stetienne.fr/kg/itmfactory/vl10#this> i:hasPoint ex:vl10Outlet .
+<https://ci.mines-stetienne.fr/kg/itmfactory/dx10#this> i:hasPoint ex:dx10Inlet .
+ex:move1Time a i:Interval ;
+    i:begin "2026-11-16T10:00:00Z"^^xsd:dateTime ;
+    i:end "2026-11-16T10:04:00Z"^^xsd:dateTime .
+ex:preflightTime a i:Interval ;
+    i:begin "2026-11-16T09:55:00Z"^^xsd:dateTime ;
+    i:end "2026-11-16T09:59:00Z"^^xsd:dateTime .
+ex:preflight a i:Event ; i:atPlace ex:rack ; i:occursDuring ex:preflightTime .
+
+# Derived illustrations (also reproducible by the rules)
+ex:drop rdf:type i:Action .
+ex:robot1 rdf:type i:Agent .
+ex:dx10Inlet rdf:type i:ConnectionPoint .
+ex:drill rdf:type i:Device .
+ex:carry rdf:type i:Function .
+ex:aTime rdf:type i:TemporalEntity .
+ex:aTime i:after ex:preflightTime .
+ex:drop i:availableAfterReleaseAt ex:workshop .
+ex:move1 i:carries ex:crate .
+ex:crossing i:contains ex:crossingPatch .
+ex:move1Time i:containsInterval ex:aTime .
+ex:routeA i:crosses ex:routeB .
+<https://ci.mines-stetienne.fr/kg/itmfactory/vl10#this> i:directlyFeeds <https://ci.mines-stetienne.fr/kg/itmfactory/dx10#this> .
+ex:aTime i:during ex:move1Time .
+ex:move1 i:endsAt ex:workshop .
+ex:lastVisitTime i:equalTime ex:touchTime .
+ex:load i:establishesState ex:loaded .
+ex:failedLoad i:expectsState ex:loaded .
+ex:bTime i:finishedBy ex:lastVisitTime .
+ex:bTime i:finishes ex:move1Time .
+<https://ci.mines-stetienne.fr/kg/#distributedProductionLine> i:hasComponent <https://ci.mines-stetienne.fr/kg/cup-provider#this> .
+ex:drop i:leavesPayloadAt ex:workshop .
+ex:aTime i:metBy ex:firstVisitTime .
+ex:bTime i:overlappedBy ex:aTime .
+ex:aTime i:overlaps ex:bTime .
+ex:routeA i:potentialConflictWith ex:routeB .
+ex:crossing i:rccDC ex:sideLane .
+ex:crossing i:rccEC ex:workshop .
+ex:rack i:rccNTPPI ex:rackBay .
+ex:crossing i:rccTPPI ex:crossingPatch .
+ex:failedLoad i:requiresState ex:empty .
+ex:move1Time i:startedBy ex:firstVisitTime .
+ex:firstVisitTime i:starts ex:move1Time .
+ex:move1 i:startsAt ex:rack .
+ex:aTime i:timeIntersects ex:bTime .

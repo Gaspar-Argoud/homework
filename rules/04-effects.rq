@@ -1,0 +1,3 @@
+PREFIX i: <https://example.org/industrial/>
+CONSTRUCT { ?action i:establishesState ?state }
+WHERE { ?action i:succeeded true ; i:expectsState ?state }

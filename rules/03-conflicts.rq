@@ -1,0 +1,14 @@
+PREFIX i: <https://example.org/industrial/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+CONSTRUCT { ?a i:potentialConflictWith ?b }
+WHERE {
+  ?a i:assignedTo ?robotA ; i:hasLeg ?legA .
+  ?b i:assignedTo ?robotB ; i:hasLeg ?legB .
+  # Different IRIs alone do not imply different individuals in OWL.
+  { ?robotA owl:differentFrom ?robotB } UNION { ?robotB owl:differentFrom ?robotA }
+  ?legA i:traverses ?placeA ; i:legInterval ?timeA .
+  ?legB i:traverses ?placeB ; i:legInterval ?timeB .
+  ?timeA i:timeIntersects ?timeB .
+  FILTER (?a != ?b)
+  FILTER (?placeA = ?placeB || EXISTS { ?placeA i:spatialIntersects ?placeB })
+}

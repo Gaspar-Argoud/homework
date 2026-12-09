@@ -1,0 +1,13 @@
+PREFIX i: <https://example.org/industrial/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT DISTINCT ?a ?b ?legA ?legB ?placeA ?placeB ?timeA ?timeB WHERE {
+  ?a i:potentialConflictWith ?b ; i:hasLeg ?legA ; i:assignedTo ?robotA .
+  ?b i:hasLeg ?legB ; i:assignedTo ?robotB .
+  { ?robotA owl:differentFrom ?robotB } UNION { ?robotB owl:differentFrom ?robotA }
+  ?legA i:traverses ?placeA ; i:legInterval ?timeA .
+  ?legB i:traverses ?placeB ; i:legInterval ?timeB .
+  ?timeA i:timeIntersects ?timeB .
+  FILTER (STR(?a) < STR(?b))
+  FILTER (?placeA = ?placeB || EXISTS { ?placeA i:spatialIntersects ?placeB })
+}
+ORDER BY ?a ?b

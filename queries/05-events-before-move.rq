@@ -1,0 +1,16 @@
+PREFIX i: <https://example.org/industrial/>
+PREFIX ex: <https://example.org/industrial/example/>
+SELECT DISTINCT ?event WHERE {
+  VALUES (?robot ?destination) { (ex:robot1 ex:workshop) }
+  ?move a i:Movement ; i:hasActor ?robot ; i:endsAt ?destination ; i:occursDuring ?movementTime .
+  ?event a i:Event .
+  FILTER (?event != ?move)
+  {
+    ?event i:occursDuring/i:before ?movementTime .
+  } UNION {
+    ?event i:occursAt/i:timeValue ?instant .
+    ?movementTime i:begin ?begin .
+    FILTER (?instant < ?begin)
+  }
+}
+ORDER BY ?event

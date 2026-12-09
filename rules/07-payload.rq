@@ -1,0 +1,19 @@
+PREFIX i: <https://example.org/industrial/>
+CONSTRUCT {
+  ?move i:carries ?payload ; i:leavesPayloadAt ?destination .
+  ?release i:availableAfterReleaseAt ?releasePlace ; i:leavesPayloadAt ?releasePlace .
+}
+WHERE {
+  ?release a i:Release ; i:releasesPick ?pick ; i:succeeded true ;
+           i:hasActor ?robot ; i:payload ?payload ; i:atPlace ?releasePlace ;
+           i:occursAt/i:timeValue ?releaseTime .
+  ?pick a i:Pick ; i:succeeded true ; i:hasActor ?robot ; i:payload ?payload ;
+        i:occursAt/i:timeValue ?pickTime .
+  FILTER (?pickTime < ?releaseTime)
+  OPTIONAL {
+    ?move a i:Movement ; i:hasActor ?robot ;
+          i:endsAt ?destination ; i:occursDuring ?time .
+    ?time i:begin ?start ; i:end ?end .
+    FILTER (?pickTime <= ?start && ?end <= ?releaseTime)
+  }
+}

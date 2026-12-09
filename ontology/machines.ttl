@@ -1,0 +1,122 @@
+@prefix i: <https://example.org/industrial/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+
+ssn:hasSubSystem rdfs:subPropertyOf i:hasComponent .
+
+i:InputArea a owl:Class ;
+    rdfs:label "Input area"@en ;
+    rdfs:comment "Interface accepting material."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:subClassOf i:ConnectionPoint .
+
+i:OutputArea a owl:Class ;
+    rdfs:label "Output area"@en ;
+    rdfs:comment "Interface delivering material."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:subClassOf i:ConnectionPoint .
+
+i:Payload a owl:Class ;
+    rdfs:label "Payload"@en ;
+    rdfs:comment "Movable object that a robot can carry."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> .
+
+i:ProductionLine a owl:Class ;
+    rdfs:label "Production line"@en ;
+    rdfs:comment "Composite industrial system."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:subClassOf i:Device .
+
+i:Robot a owl:Class ;
+    rdfs:label "Robot"@en ;
+    rdfs:comment "Machine able to act as an agent."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:subClassOf i:Agent,
+        i:Machine .
+
+i:Tool a owl:Class ;
+    rdfs:label "Tool"@en ;
+    rdfs:comment "Equipment that can be used to perform a task."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:subClassOf i:Device .
+
+i:directlyFeeds a owl:ObjectProperty ;
+    rdfs:label "directly feeds"@en ;
+    rdfs:comment "Machines linked from an output interface to an input interface."@en ;
+    rdfs:domain i:Machine ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:range i:Machine .
+
+i:fromPoint a owl:ObjectProperty ;
+    rdfs:label "from point"@en ;
+    rdfs:comment "Source interface of the connection."@en ;
+    rdfs:domain i:Connection ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:range i:ConnectionPoint .
+
+i:hasPoint a owl:ObjectProperty ;
+    rdfs:label "has connection point"@en ;
+    rdfs:comment "An interface of a device."@en ;
+    rdfs:domain i:Device ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:range i:ConnectionPoint .
+
+i:installedAt a owl:ObjectProperty ;
+    rdfs:label "installed at"@en ;
+    rdfs:comment "Static installation location; not the changing position of a mobile robot."@en ;
+    rdfs:domain i:Device ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:range i:Place .
+
+i:toPoint a owl:ObjectProperty ;
+    rdfs:label "to point"@en ;
+    rdfs:comment "Destination interface of the connection."@en ;
+    rdfs:domain i:Connection ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:range i:ConnectionPoint .
+
+i:Connection a owl:Class ;
+    rdfs:label "Connection"@en ;
+    rdfs:comment "Directed physical connection between two interfaces."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> .
+
+i:hasComponent a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "has component"@en ;
+    rdfs:comment "Equipment composition; includes indirect components."@en ;
+    rdfs:domain i:Device ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:range i:Device .
+
+i:offersFunction a owl:ObjectProperty ;
+    rdfs:label "offers function"@en ;
+    rdfs:comment "Persistent capability offered by a device or its component."@en ;
+    rdfs:domain i:Device ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:range i:Function ;
+    owl:propertyChainAxiom ( i:hasComponent i:offersFunction ) .
+
+i:Machine a owl:Class ;
+    rdfs:label "Machine"@en ;
+    rdfs:comment "Device that offers a persistent function."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty i:offersFunction ;
+            owl:someValuesFrom i:Function ],
+        i:Device .
+
+i:ConnectionPoint a owl:Class ;
+    rdfs:label "Connection point"@en ;
+    rdfs:comment "Interface belonging to a device."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> .
+
+i:Device a owl:Class ;
+    rdfs:label "Device"@en ;
+    rdfs:comment "Physical equipment of an industrial facility."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/machines> .
+
+<https://example.org/industrial/ontology/machines> a owl:Ontology ;
+    rdfs:label "Machines"@en ;
+    owl:versionInfo "1.0.0" .

@@ -1,0 +1,85 @@
+@prefix i: <https://example.org/industrial/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+i:assignedTo a owl:ObjectProperty ;
+    rdfs:label "assigned to"@en ;
+    rdfs:comment "Agent expected to follow an itinerary."@en ;
+    rdfs:domain i:Itinerary ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/itineraries> ;
+    rdfs:range i:Agent .
+
+i:hasLeg a owl:ObjectProperty ;
+    rdfs:label "has leg"@en ;
+    rdfs:comment "Ordered segment of an itinerary."@en ;
+    rdfs:domain i:Itinerary ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/itineraries> ;
+    rdfs:range i:Leg .
+
+i:legIndex a owl:DatatypeProperty ;
+    rdfs:label "leg index"@en ;
+    rdfs:comment "One-based leg order within an itinerary."@en ;
+    rdfs:domain i:Leg ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/itineraries> ;
+    rdfs:range xsd:positiveInteger .
+
+i:potentialConflictWith a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "potential conflict with"@en ;
+    rdfs:comment "Different agents may occupy a common region at overlapping times. This is not a proved physical collision."@en ;
+    rdfs:domain i:Itinerary ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/itineraries> ;
+    rdfs:range i:Itinerary ;
+    rdfs:subPropertyOf i:crosses .
+
+i:usesItinerary a owl:ObjectProperty ;
+    rdfs:label "uses itinerary"@en ;
+    rdfs:comment "Route associated with a movement; observations remain separate."@en ;
+    rdfs:domain i:Movement ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/itineraries> ;
+    rdfs:range i:Itinerary .
+
+i:crosses a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "spatially crosses"@en ;
+    rdfs:comment "The plans share or have intersecting route regions."@en ;
+    rdfs:domain i:Itinerary ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/itineraries> ;
+    rdfs:range i:Itinerary .
+
+i:legInterval a owl:ObjectProperty ;
+    rdfs:label "leg interval"@en ;
+    rdfs:comment "Planned occupancy interval of a leg."@en ;
+    rdfs:domain i:Leg ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/itineraries> ;
+    rdfs:range i:Interval .
+
+i:traverses a owl:ObjectProperty ;
+    rdfs:label "traverses"@en ;
+    rdfs:comment "Occupied spatial region of a leg."@en ;
+    rdfs:domain i:Leg ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/itineraries> ;
+    rdfs:range i:Place .
+
+i:Leg a owl:Class ;
+    rdfs:label "Leg"@en ;
+    rdfs:comment "Planned occupation of a route segment during an interval."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/itineraries> ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass i:Interval ;
+            owl:onProperty i:legInterval ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass i:Place ;
+            owl:onProperty i:traverses ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+i:Itinerary a owl:Class ;
+    rdfs:label "Itinerary"@en ;
+    rdfs:comment "Planned route; it does not prove the robot actually visited its places."@en ;
+    rdfs:isDefinedBy <https://example.org/industrial/ontology/itineraries> .
+
+<https://example.org/industrial/ontology/itineraries> a owl:Ontology ;
+    rdfs:label "Itineraries"@en ;
+    owl:versionInfo "1.0.0" .
